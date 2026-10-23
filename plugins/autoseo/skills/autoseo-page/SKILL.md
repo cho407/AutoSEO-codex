@@ -16,23 +16,34 @@ description: >
 
 # Single Page Analysis
 
+Apply [shared quality gates](../autoseo/references/quality-gates.md) only after
+identifying the surface: owned website, Naver Blog, or Tistory. Naver-only use
+requires no separate website or HTML/sitemap/robots/canonical/301/JSON-LD/IndexNow
+control. Tistory control is feature/permission-dependent. Inspect public
+crawlability read-only; platform policy does not grant technical control.
+Report `not-applicable`, `unavailable/permission-required`, `unmeasured`, and
+`failed` distinctly; not-applicable is not pass. Preserve native document,
+source/media validation, fresh-save checks and separate per-post approval.
+
 ## What to Analyze
 
 ### On-Page SEO
-- Title tag: 50-60 characters, includes primary keyword, unique
-- Meta description: 150-160 characters, compelling, includes keyword
-- H1: exactly one, matches page intent, includes keyword
+- Title: descriptive, unique and faithful to the answer; preview display where possible
+- Meta description: accurate useful summary only where the user controls it
+- Main heading: makes the reader question clear without forced keyword placement
 - H2-H6: logical hierarchy (no skipped levels), descriptive
 - URL: short, descriptive, hyphenated, no parameters
-- Internal links: sufficient, relevant anchor text, no orphan pages
-- External links: to authoritative sources, reasonable count
+- Internal links: relevance-reviewed hub or distinct related question targets
+- External links: original evidence supporting the exact claims, not a link quota
 
 ### Content Quality
-- Word count vs page type minimums (see quality-gates.md)
-- Readability: Flesch Reading Ease score, grade level
-- Keyword density: natural (1-3%), semantic variations present
-- E-E-A-T signals: author bio, credentials, first-hand experience markers
-- Content freshness: publication date, last updated date
+- Reader intent: direct sufficient answer, applicability/conditions, support and genuine added value
+- Length/count is informational; honor explicit user length requirements, with no default length floor
+- Keyword wording: no fixed density and no repetition quota
+- FAQ only for genuine unresolved questions, with no FAQ quota or answer-length target
+- Readability diagnostics may inform editing, never establish thinness, readiness or ranking
+- E-E-A-T signals: truthful author context, credentials and authorized first-hand evidence
+- Freshness: source/condition changes and discovered errors trigger review; no date-only updates
 
 ### Technical Elements
 - Canonical tag: present, self-referencing or correct
@@ -48,7 +59,7 @@ description: >
 - Never recommend HowTo (deprecated) or FAQ for rich results (retired May 2026); existing FAQPage need not be removed, use QAPage for genuine Q&A
 
 ### Images
-- Alt text: present, descriptive, includes keywords where natural
+- Alt text: describe informative images accurately; no keyword slot requirement
 - File size: flag >200KB (warning), >500KB (critical)
 - Format: recommend WebP/AVIF over JPEG/PNG
 - Dimensions: width/height set for CLS prevention
@@ -76,10 +87,10 @@ Images:          XX/100  ████████░░
 Organized by priority: Critical -> High -> Medium -> Low
 
 ### Recommendations
-Specific, actionable improvements with expected impact
+Specific improvements tied to observed reader needs and evidence; no ranking guarantee
 
 ### Schema Suggestions
-Ready-to-use JSON-LD code for detected opportunities
+JSON-LD suggestions only where applicable and controllable; no FAQ or structured-data exposure guarantee
 
 ## Public search and link evidence
 

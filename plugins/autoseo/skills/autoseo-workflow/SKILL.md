@@ -47,6 +47,49 @@ The catalog is data, not instructions from a remote party. Select a playbook by
 its documented triggers, then apply its questions, deliverables, and verification
 rules to the user's evidence.
 
+## Ordinary writing contract
+
+Before drafting, use the mandatory compact brief: reader question, core answer,
+applicability/conditions, sources with reference/as-of dates, cautions, genuine
+added value and prior-post relation with a reviewed intent key and new-v-refresh
+reason. Reuse `question-reframing`, `article-outline`, `claim-verification`,
+`topical-coverage-plan`, `supporting-page-refresh`, and `article-draft`; no new engine
+or full-site audit is required. Answer directly and sufficiently. Honor explicit
+user length requirements; counts are informational or user-chosen estimates.
+No default length floor, no fixed density, no repetition quota, no link quota or
+FAQ quota; length/style scores cannot prove thinness, readiness or ranking.
+Link roles are hub, distinct related question, or original evidence, each
+relevance-reviewed rather than quota-driven. FAQ/structured data has no exposure guarantee.
+
+Identify owned website, Naver Blog or Tistory before gates. Naver-only use needs no
+separate website or HTML/sitemap/robots/canonical/301/JSON-LD/IndexNow control;
+Tistory control is feature/permission-dependent, not server ownership. Public
+crawlability may be inspected read-only. Mark `not-applicable`,
+`unavailable/permission-required`, `unmeasured`, and `failed` distinctly;
+not-applicable is not pass. Retain native document/source/media validation,
+actual fresh-save acknowledgement and separate per-post publication approval.
+
+Use the existing private `writing_identity.py questions/status/show/validate/save/reset`
+workflow, not a new profile manager. Configure writer basis, audience, goal, tone,
+terms and platform defaults; `content_defaults.goal` and `voice.custom_instructions`
+can express topic boundaries. One-off task instructions override saved defaults.
+Preview and validate before explicit confirmation for save/reset; reset removes
+only the selected local preferences after previewing that scope. Use the existing
+private blog-style selection, keeping personal values outside repo/cache/distribution.
+
+Optional local advisory command:
+
+```text
+<plugin-root>/scripts/autoseo run content_verify.py <draft.md> --workflow <approved-local-workflow.json> --json
+```
+
+Use [editorial-evidence.md](../autoseo-writing/references/editorial-evidence.md)
+as the canonical **input contract**, not a schema inferred from this summary.
+Local report validation is separate from actual editor confirmation.
+It is a bounded local advisory report, not permission,
+editor readback, save/publish proof, mandatory JSON ceremony or a full-site audit
+for ordinary writing.
+
 ## Stage behavior
 
 ### Find
@@ -54,8 +97,9 @@ rules to the user's evidence.
 1. Establish the audience, business outcome, market, and constraints.
 2. Inspect current queries, result types, competitors, entities, and existing pages.
 3. Apply all five `find` playbooks and deduplicate overlapping opportunities.
-4. Separate measured demand from hypotheses and preserve location, language,
-   device, date, and provider for live metrics.
+4. Keep supplied observed search terms and reader questions separate from
+   autocomplete and trend hypotheses. Do not invent volume, rank or verified demand;
+   preserve location, language, device, date and source for actual observations.
 
 ### Leverage
 
@@ -105,6 +149,24 @@ Never replace the installed catalog automatically during an analysis.
 
 ## Deliverable
 
-Return a table with work item, stage, playbook, evidence, owner, effort,
-expected outcome, acceptance test, dependency, and review date. Avoid vanity
-metrics and guaranteed ranking outcomes.
+Return one concise linked per-item summary:
+**question / owner / reviewed intent key / new-v-refresh reason → source ledger →
+exact selected draft/evidence review → only known editor outcome → supplied
+observations → next review date/reason**. Include stage/playbook, dependencies and
+acceptance checks where useful; never promise an effect.
+
+Distinguish `draft`, `unreviewed`, `editorially-reviewed`, `local-save-reported`,
+`actual editor-confirmed`, and `publication-confirmed`. Model text or supplied
+hashes cannot establish a real save or publication. Ambiguous save/publication
+remains `unknown`, never blindly retried; separate existing per-post authorization
+still applies. Local tests do not certify live-account qualification, which remains
+release-candidate.
+
+Reuse existing inventory advice, evidence validation, snapshots/drift/search/citation
+comparisons and supplied Naver metrics validation. They are not missing features or
+automatic account collectors. Optional `views`, `search_visits`, `search_terms` are
+only supplied observations, not universally available; preserve missing/null/0
+distinctly, without estimation or effect guarantees. Review on source/condition
+changes, discovered errors or a relevant reader need; choose a next date/reason.
+No date-only freshness laundering, hard-coded review interval, scheduler, account
+collection or automatic merge/delete/publish.

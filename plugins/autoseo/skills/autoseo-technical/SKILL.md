@@ -16,6 +16,24 @@ description: >
 
 # Technical SEO Audit
 
+## Platform applicability first
+
+Identify owned website, Naver Blog, or Tistory before applying the categories.
+HTML/sitemap/robots/canonical/301/JSON-LD/IndexNow control is owned-site guidance,
+not a mandatory Naver Blog condition. No separate website is required for Naver-only
+use. Tistory control is feature/permission-dependent, not equivalent to owning
+the server. Inspect public crawlability read-only without implying technical control.
+Mark `not-applicable`, `unavailable/permission-required`, `unmeasured`, and `failed`
+distinctly; not-applicable is not pass. Use only applicable measured evidence in
+scores, and retain native document/source/media validation, fresh-save checks and
+separate per-post publication approval. Local tests do not certify live accounts.
+
+Apply [shared quality gates](../autoseo/references/quality-gates.md) for content:
+answer reader intent directly with sufficient support, conditions and added value.
+Counts are informational; honor explicit user length requirements. No default length
+floor, no fixed density, no repetition quota, no link quota or FAQ quota.
+Never infer thinness, readiness or ranking from length or style scores.
+
 ## Categories
 
 ### 1. Crawlability
@@ -84,7 +102,7 @@ Allow: /
   duplicate cluster for **up to two weeks** while re-evaluating them. Do not
   interpret an unchanged canonical immediately after a fix as proof that the
   fix failed.
-- Thin content: pages below minimum word counts per type
+- Insufficient content: identify unanswered reader tasks, missing support or conditions; short length alone is not thinness
 - Pagination: rel=next/prev or load-more pattern
 - Hreflang: correct for multi-language/multi-region sites
 - Index bloat: unnecessary pages consuming crawl budget
@@ -211,6 +229,9 @@ and absence of WebMCP support is still an opportunity, not a defect.
 | JS Rendering | pass/warn/fail | XX/100 |
 | IndexNow | pass/warn/fail | XX/100 |
 
+Use the distinct applicability/evidence states above instead of forcing every
+category into pass/warn/fail. Unknown permission or unmeasured data cannot pass.
+
 ### Critical Issues (fix immediately)
 ### High Priority (fix within 1 week)
 ### Medium Priority (fix within 1 month)
@@ -232,6 +253,6 @@ If Google API credentials are configured, use `<plugin-root>/scripts/autoseo run
 | Scenario | Action |
 |----------|--------|
 | URL unreachable | Report connection error with status code. Suggest verifying URL, checking DNS resolution, and confirming the site is publicly accessible. |
-| robots.txt not found | Note that no robots.txt was detected at the root domain. Recommend creating one with appropriate directives. Continue audit on remaining categories. |
+| robots.txt not found | Report the observed absence. Recommend a change only for an applicable, user-controlled site; Naver Blog does not require this control and Tistory needs feature/permission review. Continue applicable read-only checks. |
 | HTTPS not configured | Flag as a critical issue. Report whether HTTP is served without redirect, mixed content exists, or SSL certificate is missing/expired. |
 | Core Web Vitals data unavailable | Note that CrUX data is not available (common for low-traffic sites). Suggest using Lighthouse lab data as a proxy and recommend increasing traffic before re-testing. |

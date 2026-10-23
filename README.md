@@ -28,6 +28,53 @@ private `BlogStyleLocalProfile` JSON outside the repository and cache, with mode
 selection is checksum-bound to the file and is not a ranking signal. See [the
 blog presentation standard](docs/BLOG_STYLE_STANDARD.md).
 
+Ordinary writing requires a compact brief before drafting: reader question, core
+answer, applicability/conditions, sources with reference/as-of dates, cautions,
+genuine added value and prior-post relation with a reviewed intent key and
+new-v-refresh reason. Reuse the existing question-reframing, article-outline,
+claim-verification, topical-coverage-plan, supporting-page-refresh and article-draft
+playbooks. Answer directly and sufficiently; honor explicit user length
+requirements. Counts are informational: no default length floor, no fixed density,
+no repetition quota, no link quota or FAQ quota. Length/style scores cannot prove
+thinness, readiness or ranking; FAQ/structured data has no exposure guarantee.
+
+One linked per-item summary connects question/owner/reason → source ledger →
+exact selected draft/evidence review → only known editor outcome → supplied
+observations → next review date/reason. Keep draft, unreviewed, editorially-reviewed,
+local-save-reported, actual editor-confirmed and publication-confirmed distinct.
+Model text or supplied hashes are not real save/publish proof. Ambiguous
+save/publication remains unknown and is never blindly retried; separate per-post
+authorization remains. See the [blog workflow](plugins/autoseo/skills/autoseo-writing/references/blog-workflow.md)
+and [canonical evidence/input contract](plugins/autoseo/skills/autoseo-writing/references/editorial-evidence.md).
+
+Select owned website, Naver Blog or Tistory before technical gates. Naver-only use
+requires no separate owned website or HTML/sitemap/robots/canonical/301/JSON-LD/
+IndexNow control. Tistory control is feature/permission-dependent, not server
+ownership. Public crawlability may be inspected read-only. Mark not-applicable,
+unavailable/permission-required, unmeasured and failed distinctly; not-applicable
+is not pass. Keep native document/source/media validation and actual fresh-save
+checks. Live-account qualification remains release-candidate, not certified by
+local tests.
+
+Use existing `writing_identity.py questions/status/show/validate/save/reset` for
+writer basis, audience, goal, tone, terms and platform defaults;
+`content_defaults.goal` and `voice.custom_instructions` can express topic scope
+and exclusions. One-off task instructions override saved defaults. Preview and
+validate before explicit confirmation for save/reset; preview the exact reset
+scope. Personal values and private blog-style selections stay outside
+repo/cache/distribution, never as shipped topic defaults.
+
+Backlog work separates supplied observed search terms and reader questions from
+autocomplete/trend hypotheses; no invented volume, rank or verified demand. Link
+roles are hub, distinct related question or original evidence, relevance-reviewed
+rather than quotas. Existing inventory advice, evidence validation, snapshots/drift,
+search/citation comparisons and supplied Naver metrics validation support review;
+they are not automatic account collectors. Optional `views`, `search_visits`,
+`search_terms` are supplied observations only, not universally available; preserve
+missing/null/0 distinctly without estimation or effect guarantees. Source/condition
+changes and discovered errors trigger review, not date-only freshness laundering,
+a fixed schedule or automatic merge/delete/publish.
+
 Trend collection supports overall results and 14 editorial categories, including
 travel, IT, economy, food and parenting. One public Google Trends RSS request is
 reused across categories; requested category research adds inspected current web
@@ -200,6 +247,29 @@ work retain the following notice:
 > LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
+
+### Question/evidence operating-loop inspiration
+
+[`fire-your-seo-agency`](https://github.com/leopard627/fire-your-seo-agency) was a
+generation basis and conceptual inspiration for reader-question briefs, evidence
+ledgers, backlog new-vs-refresh decisions, refresh triggers and bounded measurement.
+Reviewed upstream SHA: `5f7249f7eff119703f2a509d0dc5e21b7b3ccc4c`; see
+[`references/content.md`](https://github.com/leopard627/fire-your-seo-agency/blob/5f7249f7eff119703f2a509d0dc5e21b7b3ccc4c/references/content.md)
+and [`references/measure.md`](https://github.com/leopard627/fire-your-seo-agency/blob/5f7249f7eff119703f2a509d0dc5e21b7b3ccc4c/references/measure.md).
+Exact code ancestry was not established; this attribution does not claim copied or
+forked code, or adoption of the full upstream infrastructure/runtime.
+
+### Narrow editorial-reference adaptation
+
+The existing [`im-not-ai` adaptation](plugins/autoseo/third_party/im-not-ai/README.md)
+is pinned to upstream commit `b37e0206d31fffd9149bf57168d4d62eb2086bee`. Its
+[full MIT LICENSE](plugins/autoseo/third_party/im-not-ai/LICENSE) and
+[pinned rules](plugins/autoseo/third_party/im-not-ai/rules.json) ship as portable
+files. This is a narrow model-guided-reference/local safety adaptation, not the
+full upstream runtime, an installation script or AI detection.
+The [polish contract](plugins/autoseo/skills/autoseo-writing/references/im-not-ai-polish.md)
+requires protected claims and independent semantic re-review; it does not prove
+source truth, publication approval, rankings or visibility.
 
 ## License
 

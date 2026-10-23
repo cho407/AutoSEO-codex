@@ -83,6 +83,13 @@ The read-only profile check runs first. If preferences are missing, Codex asks o
 the unresolved planning questions and may continue one-off without saving. A confirmed
 `WritingIdentity v1` is atomically stored with owner-only permissions and never
 contains a draft body.
+Reuse `writing_identity.py questions/status/show/validate/save/reset` for writer
+basis, audience, goal, voice, terms and platform defaults. `content_defaults.goal`
+and `voice.custom_instructions` can express topic scope/exclusions. One-off task
+instructions override saved defaults. Preview/validate and obtain explicit
+confirmation for save/reset, including the exact local reset scope. Existing
+private blog-style selection remains separate; personal values stay outside
+repo/cache/distribution, with no new profile schema/manager.
 
 Trend discovery first uses `trend_collect.py`: fixed-host DNS-pinned HTTP with no
 ambient credentials/cookies/redirects, a 2 MiB RSS bound, UTF-8 XML without DTD/entities,
@@ -105,10 +112,56 @@ deduplicates same-source copies, counts independent source groups, computes refr
 status, and exposes component coverage. It fetches nothing itself; Codex-native web
 research or an explicitly safe no-cost provider supplies the cited observations.
 
-New blog articles load the writing skill's `references/blog-workflow.md` for the
-1,500-character minimum, author-topic-first trend selection, hero/diagram assets,
-and one-session draft save. Polish/tone requests load only the shorter entry skill.
-Research and visuals stay in the user's blog workspace, outside the distribution.
+New articles load the writing skill's `references/blog-workflow.md` for the
+mandatory compact brief before drafting: reader question, core answer,
+applicability/conditions, sources with reference/as-of dates, cautions, added value
+and prior-post relation with a reviewed intent key/new-v-refresh reason. Reuse
+`question-reframing`, `article-outline`, `claim-verification`,
+`topical-coverage-plan`, `supporting-page-refresh` and `article-draft`.
+Answer reader intent directly and sufficiently; honor explicit user length
+requirements. Counts are informational: no default length floor, no fixed density,
+no repetition quota, no link quota or FAQ quota. Length/style scores cannot prove
+thinness, readiness or ranking. Link roles are relevance-reviewed hub, distinct
+related question or original evidence; FAQ/structured data has no exposure guarantee.
+Research and useful visuals stay in the approved blog workspace, outside distribution.
+Polish/tone requests load only the relevant shorter guide.
+
+One concise linked per-item handoff connects question/owner/reason → source ledger →
+exact selected draft/evidence review → only known editor outcome → supplied
+observations → next review date/reason. Distinguish draft, unreviewed,
+editorially-reviewed, local-save-reported, actual editor-confirmed and
+publication-confirmed. Model text/supplied hashes are not real save/publish proof.
+Ambiguous save/publication stays unknown and is never blindly retried; existing
+separate per-post authorization remains.
+
+Reuse inventory advice, evidence validation, snapshots/drift/search/citation
+comparisons and supplied Naver metrics validation; these are existing capabilities,
+not automatic account collectors. Optional `views`, `search_visits`, `search_terms`
+are supplied observations only, not universally available; preserve missing/null/0
+distinctly without estimation or effect guarantees. Keep supplied observed search
+terms and reader questions separate from autocomplete/trend hypotheses; do not
+invent volume, rank or verified demand. Source/condition changes and discovered
+errors trigger review; choose a next date/reason, never date-only freshness laundering,
+a fixed schedule or automatic merge/delete/publish.
+
+The optional bounded local advisory interface is:
+`<plugin-root>/scripts/autoseo run content_verify.py <draft.md> --workflow <approved-local-workflow.json> --json`.
+Use [editorial-evidence.md](../plugins/autoseo/skills/autoseo-writing/references/editorial-evidence.md)
+for the canonical input contract; do not invent fields or output fixtures.
+Local report validation is separate from actual editor confirmation.
+It is not permission, editor readback, save/publish proof, mandatory JSON ceremony
+or a full-site audit for ordinary writing.
+
+## Platform applicability
+
+Identify owned website, Naver Blog or Tistory before gates. Naver-only use requires
+no separate owned website or HTML/sitemap/robots/canonical/301/JSON-LD/IndexNow
+control. Tistory control is feature/permission-dependent, not server ownership.
+Public crawlability can still be inspected read-only; platform rules grant no
+technical control. Mark not-applicable, unavailable/permission-required,
+unmeasured and failed distinctly; not-applicable is not pass. Preserve native
+document/source/media validation, actual fresh-save checks and per-post approval.
+Live-account qualification remains release-candidate, not certified by local tests.
 
 ## Naver editor boundary
 

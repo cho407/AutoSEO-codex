@@ -1,32 +1,31 @@
 #!/usr/bin/env python3
 """
-AI-pattern remover. Rewrites filler / AI-typical phrasings into
-direct prose. Conservative by design: only replaces phrases listed in
-``_REPLACEMENTS``. Unknown idiom? Leave it alone.
+Conservative local cleanup and an optional, fail-closed candidate adoption gate.
 
-Use case: a content editor running last-mile cleanup on a draft. This
-is NOT a paraphraser or a translation tool; it does not introduce new
-content. English cleanup and conservative Korean calque cleanup are
-deterministic. Ambiguous Korean phrasing is reported rather than guessed.
+``humanize(text, language=..., tone=...)`` retains its result contract. Korean
+morphological substitutions and minimal English surface cleanup run only outside
+opaque/structured spans; broader English substitutions remain suggestions.
+Candidate generation belongs to the existing authorized host, not this helper.
+The pinned im-not-ai adaptation is instructions/data, not its upstream runtime.
 
-The replacement table is an AutoSEO-maintained set of conservative editorial
-rules for common filler and promotional phrasing. It is intentionally small,
-deterministic, and not an authorship detector.
-
-CLI::
-
-    python scripts/content_humanize.py draft.md -o cleaned.md
-    cat draft.md | python scripts/content_humanize.py --json
+Candidate mode requires exact finding-linked edits, protected source anchors,
+an independently supplied hash-bound semantic review, and a fresh local audit.
+Software checks cannot authenticate the reviewer or prove semantic truth.
 """
 
 from __future__ import annotations
 
 import argparse
+import difflib
+import hashlib
 import json
+import os
 import re
 import sys
+from collections import Counter
+from pathlib import Path
 
-from file_safety import read_text_limited, write_text_safely
+from file_safety import read_text_limited, resolve_input_file, write_text_safely
 
 # AutoSEO replacements run in order. Each entry is (pattern, replacement, label).
 # Patterns are compiled with re.IGNORECASE and \b word boundaries where
@@ -88,6 +87,7 @@ _ENGLISH_PATTERNS = [
     (re.compile(p, re.IGNORECASE), repl, label)
     for p, repl, label in _REPLACEMENTS
 ]
+_AUTOMATIC_ENGLISH_LABELS = frozenset({"delve-into"})
 
 _KOREAN_REPLACEMENTS: tuple[tuple[str, str, str], ...] = (
     (
@@ -229,8 +229,38 @@ def _tone_validation(text: str, tone: str | None) -> dict:
     }
 
 
+def _opaque_spans(text: str) -> list[tuple[int, int]]:
+    """Freeze code, URLs, quotes and useful Markdown structure, including spacing."""
+    spans = [
+        match.span() for match in re.finditer(
+            r"<(?:pre|code)\b[^>]*>[\s\S]*?</(?:pre|code)>|"
+            r"https?://[^\s<>]+|`[^`\n]+`|\"[^\"]*\"|“[^”]*”|‘[^’]*’|'[^'\n]+'",
+            text,
+        )
+    ]
+    offset = 0
+    fence = None
+    for line in text.splitlines(keepends=True):
+        marker = re.match(r"^[ \t]*(`{3,}|~{3,})", line)
+        if fence or marker or re.match(r"^(?: {4}|\t|[ \t]*(?:#{1,6}\s|>\s?|[-*+]\s|\d+[.)]\s|\|))", line):
+            spans.append((offset, offset + len(line)))
+        if marker:
+            token = marker.group(1)
+            if fence is None:
+                fence = token
+            elif (token[0] == fence[0] and len(token) >= len(fence)
+                  and not line[marker.end():].strip()):
+                fence = None
+        offset += len(line)
+    return spans
+
+
+def _overlaps(start: int, end: int, spans: list[tuple[int, int]]) -> bool:
+    return any(start < right and end > left for left, right in spans)
+
+
 def humanize(text: str, *, language: str = "auto", tone: str | None = None) -> dict:
-    """Apply safe replacements and return cleanup plus Korean diagnostics."""
+    """Return compatible cleanup/diagnostics; never normalize global whitespace."""
     if language not in {"auto", "en", "ko"}:
         raise ValueError("language must be auto, en, or ko")
     if tone is not None and tone not in _TONE_ENDINGS:
@@ -238,31 +268,37 @@ def humanize(text: str, *, language: str = "auto", tone: str | None = None) -> d
     changes: list[dict] = []
     cleaned = text
     detected_language = _language(text, language)
-    patterns = list(_ENGLISH_PATTERNS)
+    patterns = [entry for entry in _ENGLISH_PATTERNS if entry[2] in _AUTOMATIC_ENGLISH_LABELS]
     if detected_language == "ko":
         patterns.extend(_KOREAN_PATTERNS)
 
     for pattern, replacement, label in patterns:
+        opaque = _opaque_spans(cleaned)
+
         def _repl(match):
             original = match.group(0)
+            if "\n" in original or "\r" in original or _overlaps(*match.span(), opaque):
+                return original
+            if label in _AUTOMATIC_ENGLISH_LABELS:
+                start = cleaned.rfind("\n", 0, match.start()) + 1
+                end = cleaned.find("\n", match.end())
+                if _SENSITIVE.search(cleaned[start:end if end >= 0 else len(cleaned)]):
+                    return original
             new = _preserve_case(original, match.expand(replacement))
-            changes.append({
-                "label": label,
-                "from": original,
-                "to": new,
-            })
+            changes.append({"label": label, "from": original, "to": new})
             return new
+
         cleaned = pattern.sub(_repl, cleaned)
 
-    # Collapse double spaces introduced by deleted phrases, but leave
-    # newlines and intentional spacing alone.
-    cleaned = re.sub(r"  +", " ", cleaned)
-    cleaned = re.sub(r" ([,.;:!?])", r"\1", cleaned)
-
+    suggestions = [
+        {"label": label, "count": len(list(pattern.finditer(cleaned))), "automatic": False}
+        for pattern, _, label in _ENGLISH_PATTERNS if pattern.search(cleaned)
+    ]
     return {
         "cleaned": cleaned,
         "changes": changes,
         "change_count": len(changes),
+        "suggestions": suggestions,
         "language": detected_language,
         "translationese_findings": (
             _review_findings(cleaned) if detected_language == "ko" else []
@@ -273,6 +309,282 @@ def humanize(text: str, *, language: str = "auto", tone: str | None = None) -> d
             "Natural Korean flow and custom voice still require semantic editorial review.",
         ],
     }
+
+
+RULES_PATH = Path(__file__).resolve().parents[1] / "third_party/im-not-ai/rules.json"
+RULES_SHA256 = "738c44a85bbfbba4c43ded1ae0707efc4116a509960a91fb4605be2a4cd63380"
+SEMANTIC_CHECKLIST = (
+    "answer_sufficiency", "facts_units_dates", "clause_bindings", "conditions_exclusions",
+    "negation_modality", "names_quotes_urls", "no_invented_experience",
+    "genre_register_voice", "structure", "naturalness",
+)
+_SENSITIVE = re.compile(
+    r"\d|않|없|아니|못|안\s|조건|제외|경우|만약|면(?:\s|[.,!?]|$)|"
+    r"수\s*(?:있|없)|가능|반드시|보장|확실|추정|가정|예시|세전|세후|월|연간|"
+    r"\b(?:not|no|never|if|unless|may|might|must|could|should|only|except|"
+    r"hypothetical|actual|monthly|annual|pretax|aftertax)\b",
+    re.IGNORECASE,
+)
+
+
+def text_sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def protection_sha256(protection: object) -> str:
+    """Canonical JSON binding, consistent with the existing evidence packet pattern."""
+    return text_sha256(json.dumps(
+        protection, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False,
+    ))
+
+
+def _require(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValueError(message)
+
+
+def _nonempty(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _read_exact(path: str | os.PathLike[str]) -> str:
+    """Bounded strict UTF-8; preserve CRLF and all other original characters."""
+    resolved = resolve_input_file(path)
+    with resolved.open("rb") as handle:
+        raw = handle.read(20 * 1024 * 1024 + 1)
+    _require(len(raw) <= 20 * 1024 * 1024, "input exceeds safety limit")
+    return raw.decode("utf-8")
+
+
+def _validate_protection(original: str, protection: object) -> dict:
+    if not isinstance(protection, dict):
+        raise ValueError("protection must be an object")
+    _require(type(protection.get("version")) is int and protection["version"] == 1,
+             "unsupported protection version")
+    _require(protection.get("original_sha256") == text_sha256(original),
+             "protection original_sha256 mismatch")
+    for key in ("author", "genre", "register", "voice", "name_inventory_note"):
+        _require(_nonempty(protection.get(key)), f"protection requires {key}")
+    names = protection.get("protected_names")
+    if not isinstance(names, list) or not all(_nonempty(name) for name in names):
+        raise ValueError("explicit protected_names list required (empty only after inventory)")
+    checklist = protection.get("semantic_checklist")
+    if not isinstance(checklist, dict):
+        raise ValueError("semantic_checklist required")
+    for key in SEMANTIC_CHECKLIST:
+        _require(_nonempty(checklist.get(key)), f"semantic_checklist requires {key}")
+    anchors = protection.get("anchors")
+    if not isinstance(anchors, list):
+        raise ValueError("exact protected anchors required")
+    for anchor in anchors:
+        _require(isinstance(anchor, dict), "protected anchor must be an object")
+        start, text = anchor.get("start"), anchor.get("text")
+        _require(type(start) is int and start >= 0 and _nonempty(text),
+                 "protected anchor requires start/text")
+        _require(original[start:start + len(text)] == text, "protected anchor location mismatch")
+        _require(_nonempty(anchor.get("source")), "protected anchor requires source binding")
+    _require(isinstance(protection.get("findings"), list), "findings list required")
+    return protection
+
+
+def _find_edits(original: str, candidate: str, protection: dict, rules: dict) -> list[dict]:
+    vocabulary = {
+        rule["id"]: {(item["before"], item["after"]) for item in rule["substitutions"]}
+        for rule in rules["rules"]
+    }
+    edits = []
+    ids = set()
+    for finding in protection["findings"]:
+        _require(isinstance(finding, dict), "finding must be an object")
+        identifier, start = finding.get("id"), finding.get("start")
+        _require(_nonempty(identifier) and identifier not in ids, "finding IDs must be unique")
+        ids.add(identifier)
+        _require(type(start) is int and start >= 0, "finding requires exact start")
+        before, after = finding.get("before"), finding.get("after")
+        rule_id = finding.get("rule_id")
+        _require(isinstance(rule_id, str) and rule_id in vocabulary, "unknown pinned rule_id")
+        _require(isinstance(before, str) and isinstance(after, str)
+                 and (before, after) in vocabulary[rule_id], "unsupported rule substitution")
+        _require(original[start:start + len(before)] == before, "finding original span mismatch")
+        _require(_nonempty(finding.get("reason")), "finding requires contextual reason")
+        edits.append(finding)
+    edits.sort(key=lambda item: item["start"])
+    end = 0
+    parts = []
+    for edit in edits:
+        start, before = edit["start"], edit["before"]
+        _require(start >= end, "overlapping findings")
+        parts.extend((original[end:start], edit["after"]))
+        end = start + len(before)
+    parts.append(original[end:])
+    _require("".join(parts) == candidate, "candidate contains unlinked or unsupported changes")
+    return edits
+
+
+def _sensitive_lines(text: str, names: list[str]) -> Counter:
+    """A location-bound multiset, not a bag/set of numbers or fact strings."""
+    opaque = _opaque_spans(text)
+    result = Counter()
+    offset = 0
+    for number, line in enumerate(text.splitlines(keepends=True)):
+        if (_SENSITIVE.search(line) or any(name in line for name in names)
+                or _overlaps(offset, offset + len(line), opaque)):
+            result[(number, line)] += 1
+        offset += len(line)
+    return result
+
+
+def _check_protected(original: str, candidate: str, protection: dict, edits: list[dict]) -> None:
+    _require(_sensitive_lines(original, protection["protected_names"])
+             == _sensitive_lines(candidate, protection["protected_names"]),
+             "sensitive line multiset/location changed (facts, meaning or structure)")
+    for anchor in protection["anchors"]:
+        start, text = anchor["start"], anchor["text"]
+        spans = [(start, start + len(text))]
+        _require(not any(_overlaps(edit["start"], edit["start"] + len(edit["before"]), spans)
+                         for edit in edits), "edit intersects protected exact span")
+        shift = sum(len(edit["after"]) - len(edit["before"]) for edit in edits
+                    if edit["start"] + len(edit["before"]) <= start)
+        _require(candidate[start + shift:start + shift + len(text)] == text,
+                 "protected candidate span/location mismatch")
+
+
+def _check_review(review: object, protection: dict, bindings: dict, edits: list[dict]) -> None:
+    if not isinstance(review, dict):
+        raise ValueError("missing independent semantic review")
+    _require(type(review.get("version")) is int and review["version"] == 1
+             and review.get("decision") == "accept",
+             "semantic review did not accept")
+    _require(review.get("independent") is True and _nonempty(review.get("reviewer"))
+             and review["reviewer"].strip().casefold() != protection["author"].strip().casefold(),
+             "review must be independent of candidate author")
+    for key, expected in bindings.items():
+        _require(review.get(key) == expected, f"review {key} mismatch; re-review required")
+    _require(review.get("inventory_complete") is True, "semantic inventory incomplete")
+    checklist = review.get("checklist")
+    if not isinstance(checklist, dict):
+        raise ValueError("review checklist required")
+    for key in SEMANTIC_CHECKLIST:
+        item = checklist.get(key)
+        _require(isinstance(item, dict) and item.get("preserved") is True
+                 and _nonempty(item.get("note")), f"semantic review uncertain: {key}")
+    reviewed = review.get("edits")
+    if not isinstance(reviewed, list):
+        raise ValueError("per-edit semantic review required")
+    _require(all(isinstance(item, dict) and _nonempty(item.get("finding_id")) for item in reviewed),
+             "review edit requires finding_id")
+    _require(Counter(item.get("finding_id") for item in reviewed if isinstance(item, dict))
+             == Counter(edit["id"] for edit in edits) and len(reviewed) == len(edits),
+             "semantic review must cover each edit exactly once")
+    for item in reviewed:
+        _require(item.get("meaning_preserved") is True and _nonempty(item.get("note")),
+                 "edit meaning uncertain")
+
+
+def _write_audit(audit_dir: str | os.PathLike[str], files: dict[str, str]) -> str:
+    """Exclusive leaf directory; no symlink traversal, parent creation or overwrites.
+
+    Directory descriptors bind traversal/writes even if paths are renamed. This
+    is local accident resistance, not an OS sandbox against the same account.
+    """
+    path = Path(audit_dir).expanduser().absolute()
+    _require(all(hasattr(os, name) for name in ("O_DIRECTORY", "O_NOFOLLOW"))
+             and {os.open, os.mkdir} <= getattr(os, "supports_dir_fd", set()),
+             "exclusive audit requires no-follow directory-relative operations; no adoption")
+    _require(".." not in path.parts, "audit path must not contain '..'")
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    descriptor = os.open(path.anchor, flags)
+    try:
+        for part in path.parts[1:-1]:
+            child = os.open(part, flags, dir_fd=descriptor)
+            os.close(descriptor)
+            descriptor = child
+        os.mkdir(path.name, mode=0o700, dir_fd=descriptor)
+        child = os.open(path.name, flags, dir_fd=descriptor)
+        os.close(descriptor)
+        descriptor = child
+        for name, content in files.items():
+            output = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                             0o600, dir_fd=descriptor)
+            with os.fdopen(output, "w", encoding="utf-8", newline="") as handle:
+                handle.write(content)
+                handle.flush()
+                os.fsync(handle.fileno())
+    except OSError as exc:
+        raise ValueError(f"exclusive audit failed (no overwrite/symlink traversal): {exc}") from exc
+    finally:
+        os.close(descriptor)
+    return str(path)
+
+
+def _audit_diff(original: str, candidate: str) -> str:
+    lines = difflib.unified_diff(
+        original.splitlines(keepends=True), candidate.splitlines(keepends=True),
+        fromfile="original.txt", tofile="candidate.txt",
+    )
+    return "".join(line if line.endswith("\n") else line + "\n\\ No newline at end of file\n"
+                   for line in lines)
+
+
+def polish_candidate(
+    original: str, candidate: str, *, protection: object, review: object = None,
+    audit_dir: str | os.PathLike[str], rules_path: str | os.PathLike[str] = RULES_PATH,
+) -> dict:
+    """Select candidate only after every deterministic and declared semantic gate.
+
+    Always retain both exact texts and rule bytes, even on a hold. An audit I/O
+    failure raises, never returns an adopted result. No provider calls or approval.
+    """
+    errors = []
+    rules_text = ""
+    rules = None
+    try:
+        rules_text = _read_exact(rules_path)
+        _require(text_sha256(rules_text) == RULES_SHA256, "unreadable/unpinned rules hash")
+        rules = json.loads(rules_text)
+    except (ValueError, OSError) as exc:
+        errors.append(f"rules: {exc}")
+    bindings = {
+        "original_sha256": text_sha256(original),
+        "candidate_sha256": text_sha256(candidate),
+        "protection_sha256": protection_sha256(protection),
+        "rules_sha256": text_sha256(rules_text),
+    }
+    edits = []
+    try:
+        packet = _validate_protection(original, protection)
+        if rules is not None:
+            edits = _find_edits(original, candidate, packet, rules)
+            _check_protected(original, candidate, packet, edits)
+            if candidate != original:
+                _check_review(review, packet, bindings, edits)
+    except ValueError as exc:
+        errors.append(str(exc))
+    status = "held" if errors else ("unchanged" if candidate == original else "adopted")
+    selected = candidate if status == "adopted" else original
+    result = {
+        "status": status, "adopted": status == "adopted", "selected_text": selected,
+        "cleaned": selected, "errors": errors, "bindings": bindings,
+        "rule_version": rules["version"] if rules is not None else None,
+        "findings": edits, "semantic_truth_checked_by_software": False,
+        "editor_approval": "not_granted",
+    }
+    files = {
+        "original.txt": original, "candidate.txt": candidate, "selected.txt": selected,
+        "diff.patch": _audit_diff(original, candidate),
+        "rules.json": rules_text,
+        "protection.json": json.dumps(protection, ensure_ascii=False, indent=2, allow_nan=False),
+        "review.json": json.dumps(review, ensure_ascii=False, indent=2, allow_nan=False),
+        "gate.json": json.dumps(result, ensure_ascii=False, indent=2),
+    }
+    # Completion manifest is written last. A partial audit cannot authorize adoption.
+    files["manifest.json"] = json.dumps(
+        {"version": 1, "status": status,
+         "sha256": {name: text_sha256(content) for name, content in files.items()}},
+        ensure_ascii=False, indent=2,
+    )
+    result["audit_dir"] = _write_audit(audit_dir, files)
+    return result
 
 
 def main() -> int:
@@ -304,27 +616,50 @@ def main() -> int:
         choices=tuple(_TONE_ENDINGS),
         help="Validate Korean sentence endings against a writing tone preset.",
     )
+    parser.add_argument("--candidate", help="Host-generated candidate UTF-8 file; never generated here.")
+    parser.add_argument("--protection", help="Exact anchors, names, checklist and rule-linked findings JSON.")
+    parser.add_argument("--review", help="Independent hash-bound semantic review JSON; missing means hold.")
+    parser.add_argument("--audit-dir", help="New exclusive directory beneath an existing nonsymlink parent.")
+    parser.add_argument("--rules", default=str(RULES_PATH), help="Pinned rules file (hash checked).")
     args = parser.parse_args()
+    if args.candidate and not (args.protection and args.audit_dir):
+        parser.error("--candidate requires --protection and --audit-dir")
+    if not args.candidate and (args.protection or args.review or args.audit_dir):
+        parser.error("--protection, --review and --audit-dir require --candidate")
 
     if args.source == "-":
         text = sys.stdin.read()
     else:
         try:
-            text = read_text_limited(args.source)
-        except ValueError as exc:
+            text = _read_exact(args.source) if args.candidate else read_text_limited(args.source)
+        except (ValueError, OSError) as exc:
             print(f"Error: {exc}", file=sys.stderr)
             return 2
 
     try:
-        result = humanize(text, language=args.language, tone=args.tone)
-    except ValueError as exc:
+        if args.candidate:
+            def packet(path):
+                if not path:
+                    return None
+                try:
+                    return json.loads(_read_exact(path))
+                except (ValueError, OSError) as exc:
+                    return {"input_error": str(exc)}
+
+            result = polish_candidate(
+                text, _read_exact(args.candidate), protection=packet(args.protection),
+                review=packet(args.review), audit_dir=args.audit_dir, rules_path=args.rules,
+            )
+        else:
+            result = humanize(text, language=args.language, tone=args.tone)
+    except (ValueError, OSError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
 
     if args.json:
         json.dump(result, sys.stdout, ensure_ascii=False, indent=2)
         sys.stdout.write("\n")
-        return 0
+        return 1 if result.get("status") == "held" else 0
 
     if args.output:
         try:
@@ -338,13 +673,13 @@ def main() -> int:
             print(f"Error: {exc}", file=sys.stderr)
             return 2
         print(
-            f"Wrote {output_path} ({result['change_count']} replacements)",
+            f"Wrote {output_path} ({result.get('status', 'deterministic cleanup')})",
             file=sys.stderr,
         )
     else:
         sys.stdout.write(result["cleaned"])
 
-    if result["change_count"]:
+    if result.get("change_count"):
         print(f"\n--- {result['change_count']} replacements ---", file=sys.stderr)
         seen: set[str] = set()
         for change in result["changes"]:
@@ -354,7 +689,11 @@ def main() -> int:
             seen.add(key)
             print(f"  {change['from']!r} -> {change['to']!r}", file=sys.stderr)
 
-    return 0
+    if args.candidate:
+        print(f"\nCandidate {result['status']}; audit: {result['audit_dir']}", file=sys.stderr)
+        for error in result["errors"]:
+            print(f"  {error}", file=sys.stderr)
+    return 1 if result.get("status") == "held" else 0
 
 
 if __name__ == "__main__":

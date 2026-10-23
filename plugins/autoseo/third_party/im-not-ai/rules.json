@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "version": "autoseo-im-not-ai-1",
+  "upstream": {
+    "url": "https://github.com/epoko77-ai/im-not-ai",
+    "commit": "b37e0206d31fffd9149bf57168d4d62eb2086bee",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 epoko77-ai",
+    "reviewed_source_sha256": {
+      "LICENSE": "4cc7e8c439fe42f09d98457599c129ea6df9e5d0e622750d75952b441a38343f",
+      "codex/skills/humanize-korean/SKILL.md": "bd3494baca18a1a911372a257a6c993b169b4b0bc51ec589f3a24912770caeab",
+      "skills/humanize-korean/references/quick-rules.md": "7a8e66c7b9326c1df7413f7a5662d69e89907591e16ba740e5746bf01f544b85",
+      "skills/humanize-korean/references/roles/monolith.md": "a0a4979636066f24da68d0f70eadcdd7a6dbe23d4a9ccd6a4987ee83f1abe158",
+      "skills/humanize-korean/references/roles/finalizer.md": "4eb684b62fce50d78b29bcb28f6a07c5e501398d0af03e1d2cb52b6dec1a02a3",
+      "scripts/verify_gates.py": "675b4b4995997b654c7ad5826348258d3420fdaf6e130a44898398064133794c",
+      "scripts/checks.py": "ba51f5c392e00d94cd3549f9bb022d325d1cb504597e38cea187fb1357f08088"
+    }
+  },
+  "adaptation": "AutoSEO: a deliberately small local-edit vocabulary; not the upstream runtime. Every candidate needs exact findings, protection, independent semantic review and an exclusive audit. No change quotas, heading/list removal, hedge reduction, experience invention, authorship or visibility claims.",
+  "rules": [
+    {
+      "id": "A-3",
+      "source": "skills/humanize-korean/references/quick-rules.md#A-3",
+      "guidance": "Only a diagnosed awkward locative may use this exact local substitution. Preserve topic, scope, agency and register; uncertain context stays original.",
+      "substitutions": [{"before": "에 있어서", "after": "에서"}]
+    },
+    {
+      "id": "A-8",
+      "source": "skills/humanize-korean/references/quick-rules.md#A-8",
+      "guidance": "Only simplify the listed double-passive form. Never change actor, tense, modality or a protected sentence. No generalized passive-to-active rewrite.",
+      "substitutions": [
+        {"before": "되어집니다", "after": "됩니다"},
+        {"before": "되어지는", "after": "되는"}
+      ]
+    }
+  ]
+}

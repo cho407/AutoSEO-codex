@@ -38,17 +38,63 @@
 웹 검색을 실행하는 것은 아니다. 실제 급상승 신호와 수요 미측정 최신 글감을
 분리하고, 전체 인기순위·네이버 실시간 순위·노출 보장을 주장하지 않는다.
 
-이후 작업은 실제 사용하는 카테고리에서 후보의 적합도 확인, 기존 글과의 중복
-회피, 원문 근거를 유지하는 글감→작성 연결이다. 매일 실행 예약, 발행 큐와 글별
-성과 추적은 이번 수집 기능과 별도이며 아직 새로 구현하지 않았다.
+후보의 적합도와 기존 글의 질문 소유자를 검토하고 원문 근거를 유지해 작성한다.
+로컬 inventory 조언, evidence 검증, snapshots/drift/search/citation 비교와 소유자가
+제공한 Naver 지표 검증은 이미 있다. 자동 계정 수집·실행 예약·발행 큐는 제공하지 않는다.
 
 ## 기존 편집·작성 작업
 
 이번 진행: 로컬 진입 감지와 현재 세션의 저장 확인·중단 경계를 구현했고,
-작성 스킬에 1,500자·트렌드·카테고리·대표 이미지/도식·영문 UI 로케일을 묶은
+작성 스킬에 독자 질문에 충분히 답하는 간결한 브리프·트렌드·카테고리·유용한 이미지·영문 UI 로케일을 묶은
 로그인 후 한 번 저장하는 흐름을 연결했다. 실계정 초안 ID 발견, 플랫폼별
 변환/서식, 실제 발행·예약은 아직 검증 완료가 아니다. 4번 독립형 제목 후보
 기능은 검토 후 등록했으며 아직 구현 전이다(블로그 모드의 무주제 트렌드 선택과는 별도).
+
+## 일반 작성 계약과 운영 인계
+
+작성 전 필수 compact brief: reader question, core answer, applicability/conditions,
+sources with reference/as-of dates, cautions, added value, prior-post relation와
+reviewed intent key 및 new-v-refresh reason. 기존 `question-reframing`,
+`article-outline`, `claim-verification`, `topical-coverage-plan`,
+`supporting-page-refresh`, `article-draft` 판단을 재사용한다. 직접적이고 충분한 답변이
+기준이며 명시적인 사용자 분량 요청을 따른다. Counts are informational: no default
+length floor, no fixed density, no repetition quota, no link quota or FAQ quota.
+분량·문체 점수로 얕은 내용, 준비 완료, 순위 효과를 판정하지 않는다.
+
+글별 한 줄기 인계는 question/owner/reason → source ledger → exact selected
+draft/evidence review → only known editor outcome → supplied observations →
+next review date/reason을 연결한다. draft / unreviewed / editorially-reviewed /
+local-save-reported / actual editor-confirmed / publication-confirmed를 구별한다.
+모델 문장이나 제공된 해시는 실제 저장·발행 증명이 아니다. 불명확한 저장·발행은
+unknown으로 두고 무작정 재시도하지 않는다. 기존 글별 별도 승인과 실제 fresh-save
+확인은 유지하며, 실계정 검증은 로컬 테스트로 인증되지 않은 release-candidate 상태다.
+
+소유자가 제공한 관측 검색어·독자 질문과 autocomplete/trend 가설을 구별하고 검색량,
+순위, 검증된 수요를 만들지 않는다. 링크 역할은 hub / distinct related question /
+original evidence이며 개수 대신 관련성을 검토한다. FAQ/구조화 데이터는 노출 보장이 아니다.
+Naver `views`, `search_visits`, `search_terms`는 제공된 경우에만 쓰는 관측값이며
+모든 사용자에게 있다고 가정하지 않는다. missing/null/0을 구별하고 추정·효과 보장을
+하지 않는다. 출처·조건 변경이나 발견된 오류로 재검토하며 다음 검토일과 이유를 정한다.
+날짜만 바꾸는 최신성 세탁, 고정 주기, scheduler, 계정 수집, 자동 병합·삭제·발행은 없다.
+
+플랫폼부터 구별한다: owned website / Naver Blog / Tistory. Naver-only 사용에 별도
+소유 웹사이트나 HTML/sitemap/robots/canonical/301/JSON-LD/IndexNow 제어가 필요하지 않다.
+Tistory 제어는 기능·권한별이며 서버 소유와 같지 않다. 공개 크롤링 가능성은 읽기 전용으로
+검사할 수 있다. not-applicable / unavailable/permission-required / unmeasured /
+failed를 구별하며 not-applicable is not pass. 네이티브 문서·출처·미디어 검증은 유지한다.
+
+기존 `writing_identity.py questions/status/show/validate/save/reset`과 비공개 blog-style
+선택을 재사용한다. 작성자·독자·목표·말투·용어·플랫폼 기본값을 설정할 수 있고
+`content_defaults.goal`, `voice.custom_instructions`에 주제 범위·제외 조건을 둘 수 있다.
+일회성 지시는 저장 기본값보다 우선한다. save/reset은 미리보기·검증·명시 확인 후에만,
+reset은 정확한 로컬 설정 제거 범위를 보여준다. 개인 값은 repo/cache/distribution 밖에 둔다.
+
+선택적 로컬 advisory 인터페이스:
+`<plugin-root>/scripts/autoseo run content_verify.py <draft.md> --workflow <approved-local-workflow.json> --json`.
+입력 계약은 [editorial-evidence.md](../plugins/autoseo/skills/autoseo-writing/references/editorial-evidence.md)를
+따르고 필드나 출력 fixture를 새로 만들지 않는다. 로컬 보고서 검증과 실제 편집기
+확인은 별개다. 제한된 로컬 조언이지 권한·편집기 readback·
+저장/발행 증명·일반 작성의 필수 JSON 의식이나 전체 사이트 감사가 아니다.
 
 ## 우선순위
 

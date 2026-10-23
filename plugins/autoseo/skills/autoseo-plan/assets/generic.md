@@ -5,6 +5,15 @@
 
 This template applies to businesses that don't fit neatly into SaaS, local service, e-commerce, publisher, or agency categories. Customize based on your specific business model.
 
+Identify owned website, Naver Blog or Tistory first. The architecture and technical
+checklists below apply only to available controls: Naver-only use requires no
+separate website or HTML/sitemap/robots/canonical/301/JSON-LD/IndexNow control.
+Tistory control is feature/permission-dependent, not server ownership. Public
+crawlability may be inspected read-only. Distinguish `not-applicable`,
+`unavailable/permission-required`, `unmeasured`, and `failed`; not-applicable is not
+pass. Preserve native document/source/media validation, fresh-save checks and
+separate per-post publication approval.
+
 ## Recommended Site Architecture
 
 ```
@@ -36,14 +45,14 @@ This template applies to businesses that don't fit neatly into SaaS, local servi
 ## Universal SEO Principles
 
 ### Every Page Should Have
-- Unique title tag (30-60 chars)
-- Unique meta description (120-160 chars)
+- Descriptive title faithful to the answer, where editable; preview display
+- Accurate useful summary where meta controls exist; counts are informational
 - Single H1 matching page intent
 - Logical heading hierarchy (H1→H2→H3)
 - Internal links to related content
 - Clear call-to-action
 
-### Schema for All Sites
+### Schema where applicable and controllable (no exposure guarantee)
 | Page Type | Schema Types |
 |-----------|-------------|
 | Homepage | Organization, WebSite |
@@ -55,14 +64,18 @@ This template applies to businesses that don't fit neatly into SaaS, local servi
 
 ## Content Quality Standards
 
-### Minimum Word Counts
-| Page Type | Min Words |
-|-----------|-----------|
-| Homepage | 500 |
-| Product/Service | 800 |
-| Blog Post | 1,500 |
-| About Page | 400 |
-| Landing Page | 600 |
+### Reader-task sufficiency
+Use the mandatory compact brief and existing question/evidence/new-vs-refresh
+judgments in [editorial-evidence.md](../../autoseo-writing/references/editorial-evidence.md).
+Answer reader intent directly with sufficient support, applicability/conditions,
+author context and genuine added value. Honor explicit user length requirements.
+Counts are informational or user-chosen planning estimates: no default length
+floor, no fixed density, no repetition quota, no link quota or FAQ quota.
+Never infer thinness, readiness or ranking from length or style scores.
+
+Link roles are hub, distinct related question, or original evidence; review
+relevance rather than hitting a count. Add FAQ only for unresolved reader questions.
+Neither FAQ nor structured data guarantees rankings or citations.
 
 ### E-E-A-T Essentials
 1. **Experience**: Share real examples and case studies
@@ -72,7 +85,7 @@ This template applies to businesses that don't fit neatly into SaaS, local servi
 
 ## Technical Foundations
 
-### Must-Haves
+### Owned-site checks (only when applicable; access may require permission)
 - [ ] HTTPS enabled
 - [ ] Mobile-responsive design
 - [ ] robots.txt configured
@@ -89,6 +102,14 @@ This template applies to businesses that don't fit neatly into SaaS, local servi
 
 ## Content Priorities
 
+The phases below are planning examples, not a publishing cadence or automatic
+scheduler. Choose scope from reader needs, source readiness and owner capacity.
+Separate supplied observed search terms/reader questions from autocomplete and
+trend hypotheses; do not invent volume, rank or verified demand. Reuse inventory,
+evidence validation and snapshot/drift/search/citation comparisons. Review on
+source/condition changes or discovered errors; choose a next review date/reason,
+never a date-only freshness update or automatic merge/delete/publish.
+
 ### Phase 1: Foundation (weeks 1-4)
 1. Homepage optimization
 2. Core product/service pages
@@ -96,8 +117,8 @@ This template applies to businesses that don't fit neatly into SaaS, local servi
 4. Basic schema implementation
 
 ### Phase 2: Expansion (weeks 5-12)
-1. Blog launch (2-4 posts/month)
-2. FAQ page
+1. Blog work on distinct reviewed reader questions, or refresh existing owners
+2. FAQ only when unresolved questions warrant it
 3. Additional product/service pages
 4. Internal linking audit
 

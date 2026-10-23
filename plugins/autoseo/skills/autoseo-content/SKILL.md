@@ -20,7 +20,7 @@ description: >
 | Prompt | Outcome |
 |---|---|
 | `@autoseo content humanize <file-or-text>` | Detect and revise mechanical patterns while preserving facts, meaning, citations, and brand voice |
-| `@autoseo content verify <file-or-text>` | Extract checkable claims, verify them against current primary sources, and return an evidence ledger |
+| `@autoseo content verify <file-or-text>` | Surface heuristic citation gaps; optionally validate a local EVIDENCE packet and explicit reviewer attestations |
 
 Without a subcommand, run the complete content quality, E-E-A-T, readability,
 intent, and citation-readiness review.
@@ -29,6 +29,40 @@ For Korean drafting, translationese removal, selectable voice, and first-run wri
 identity, route to `autoseo-writing`. `content_humanize.py --language ko --tone
 <preset>` is a conservative final diagnostic: it automatically changes only safe
 patterns and leaves context-dependent phrasing for semantic editorial review.
+`content_verify.py <draft> --evidence <packet.json> --json` validates local evidence
+structure, exact claim bindings, arithmetic and hash-bound editorial review. It
+does not fetch sources or establish their truth; `factual_verification=false`
+describes the software, even when a reviewer attests direct support. See
+[editorial-evidence.md](../autoseo-writing/references/editorial-evidence.md).
+Without a packet, existing citation heuristics and CLI threshold are unchanged.
+An insufficiently reviewed article can be saved as an unreviewed draft, not called
+publication-ready. Evidence readiness never grants per-post editor approval.
+
+## Ordinary brief and platform boundary
+
+Before drafting or revising, retain the mandatory compact brief: reader question,
+core answer, applicability/conditions, sources with reference/as-of dates, cautions,
+added value and prior-post relation with a reviewed intent key and new-v-refresh
+reason. Reuse `question-reframing`, `article-outline`, `claim-verification`,
+`topical-coverage-plan`, `supporting-page-refresh`, and `article-draft` judgments.
+No default length floor, link quota or FAQ quota applies; explicit user length
+requirements win. Never infer thinness, readiness or ranking from length/style scores.
+
+Identify owned website, Naver Blog or Tistory before gates. Naver-only use requires
+no separate website or HTML/sitemap/robots/canonical/301/JSON-LD/IndexNow control.
+Tistory control depends on feature/permission, not server ownership. Public
+crawlability can still be inspected read-only. Mark `not-applicable`,
+`unavailable/permission-required`, `unmeasured`, and `failed` distinctly;
+not-applicable is not pass. Native document/source/media validation, actual
+fresh-save checks and separate per-post publication approval remain intact.
+
+For the optional bounded local workflow advisory:
+`<plugin-root>/scripts/autoseo run content_verify.py <draft.md> --workflow <approved-local-workflow.json> --json`.
+Use [editorial-evidence.md](../autoseo-writing/references/editorial-evidence.md)
+for its canonical input contract; do not infer fields from this guidance.
+Local report validation is separate from actual editor confirmation.
+The report is not permission, editor readback or mandatory JSON ceremony/
+full-site audit for ordinary writing.
 
 ## Google's "Who / How / Why" Test (canonical heuristic)
 
@@ -80,30 +114,24 @@ Read `skills/autoseo/references/eeat-framework.md` for full criteria.
 ## Content Metrics
 
 ### Word Count Analysis
-Compare against page type minimums:
-| Page Type | Minimum |
-|-----------|---------|
-| Homepage | 500 |
-| Service page | 800 |
-| Blog post | 1,500 |
-| Product page | 300+ (400+ for complex products) |
-| Location page | 500-600 |
-
-> **Important:** These are **topical coverage floors**, not targets. Google has confirmed word count is NOT a direct ranking factor. The goal is comprehensive topical coverage; a 500-word page that thoroughly answers the query will outrank a 2,000-word page that doesn't. Use these as guidelines for adequate coverage depth, not rigid requirements.
+Assess whether the page answers its reader question with necessary conditions,
+evidence and useful detail. Length/count is informational only: no generic
+page-type minimum, competitor-average floor or padding requirement. Honor explicit
+user lengths. A short complete answer does not need expansion for a score.
 
 ### Readability
-- Flesch Reading Ease: target 60-70 for general audience
+- Use readability diagnostics to identify specific reader friction, not a target score
 
 > **Note:** Flesch Reading Ease is a useful proxy for content accessibility but is NOT a direct Google ranking factor. John Mueller has confirmed Google does not use basic readability scores for ranking. Yoast deprioritized Flesch scores in v19.3. Use readability analysis as a content quality indicator, not as an SEO metric to optimize directly.
 - Grade level: match target audience
-- Sentence length: average 15-20 words
-- Paragraph length: 2-4 sentences
+- Adapt sentence and paragraph rhythm to the audience, language and complexity
+- A style score cannot establish factual support, semantic quality or publication readiness
 
 ### Keyword Optimization
-- Primary keyword in title, H1, first 100 words
-- Natural density (1-3%)
-- Semantic variations present
-- No keyword stuffing
+- Use natural title, H1 and first-paragraph wording that makes the question clear
+- No fixed density and no repetition quota
+- Use distinct related questions and semantic variations where they help readers
+- No keyword stuffing or forced keyword placement in every section or image
 
 ### Content Structure
 - Logical heading hierarchy (H1 -> H2 -> H3)
@@ -118,15 +146,14 @@ Compare against page type minimums:
 - Charts/graphs for statistics
 
 ### Internal Linking
-- 3-5 relevant internal links per 1000 words
-- Descriptive anchor text
-- Links to related content
-- No orphan pages
+- Link to relevant question owners and distinct supporting posts when useful
+- Use descriptive anchor text and permitted local inventory or known real URLs
+- Review each link as hub, distinct related question, or original evidence; no link quota
 
 ### External Linking
 - Cite authoritative sources
 - Open in new tab for user experience
-- Reasonable count (not excessive)
+- Cite what supports the exact claim; do not pad links or promise FAQ/structured-data exposure
 
 ## AI Content Assessment (Sept 2025 QRG addition)
 
@@ -179,9 +206,24 @@ Per Google's AI optimization guide, "AEO" and "GEO" are rebranded labels for SEO
 
 ## Content Freshness
 
-- Publication date visible
-- Last updated date if content has been revised
-- Flag content older than 12 months without update for fast-changing topics
+- Keep publication dates; show update dates only for substantive revisions
+- Review on source/condition changes, discovered errors or relevant supplied reader observations
+- Record next review date/reason for the topic; no date-only freshness laundering or fixed schedule
+- Reuse existing inventory advice, evidence validation and snapshots/drift/search/citation comparisons
+- Supplied Naver `views`, `search_visits`, `search_terms` are optional observations,
+  not automatic account collection or universally available; preserve missing/null/0
+  distinctly, without estimation or effect guarantees
+- Separate supplied observed search terms and reader questions from autocomplete/
+  trend hypotheses; never invent volume, rank or verified demand
+- Review suggestions do not schedule account collection or automatic merge/delete/publish
+
+Return one linked per-item handoff: question/owner/new-v-refresh reason → source
+ledger → exact selected draft/evidence review → only known editor outcome →
+supplied observations → next review date/reason. Keep `draft`, `unreviewed`,
+`editorially-reviewed`, `local-save-reported`, `actual editor-confirmed`, and
+`publication-confirmed` distinct. Model text and supplied hashes are not real
+save/publish proof. Ambiguous save/publication remains `unknown`, never blindly
+retried; existing separate per-post authorization still applies.
 
 ## Output
 
@@ -220,7 +262,7 @@ scores are outside this plugin and must not be inferred.
 |----------|--------|
 | URL unreachable (DNS failure, connection refused) | Report the error clearly. Do not guess page content. Suggest the user verify the URL and try again. |
 | Content behind paywall (402/403, login wall) | Report that the content is not publicly accessible. Analyze only the visible portion (meta tags, headers) and note the limitation. |
-| Thin content (fewer than 100 words retrievable) | Report the findings as-is rather than guessing. Flag the page as potentially JavaScript-rendered or gated, and suggest the user provide the full text directly. |
+| Little content retrievable | Report the observed retrieval limit, not a thinness verdict from word count. Investigate a possible JavaScript shell or gate and use supplied full text when available. |
 
 ## FLOW Framework Integration
 

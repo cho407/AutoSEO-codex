@@ -91,6 +91,59 @@ draft bodies or credentials. Korean polishing changes only deterministic safe
 patterns automatically; context-dependent calques and passive constructions are
 flagged for semantic review.
 
+Existing `writing_identity.py questions/status/show/validate/save/reset` configures
+writer basis, reader, goal, voice, terms and platform defaults.
+`content_defaults.goal` and `voice.custom_instructions` can express topic scope/
+exclusions. One-off task instructions override saved defaults. Preview/validate
+and obtain explicit confirmation for save/reset, including the exact reset scope.
+Existing private blog-style selection remains separate; personal values stay
+outside repo/cache/distribution, with no new profile manager.
+
+Ordinary writing requires the compact brief before drafting: reader question,
+core answer, applicability/conditions, sources with reference/as-of dates, cautions,
+added value and prior-post relation with a reviewed intent key/new-v-refresh reason.
+Reuse `question-reframing`, `article-outline`, `claim-verification`,
+`topical-coverage-plan`, `supporting-page-refresh` and `article-draft`.
+Answer directly and sufficiently; honor explicit user length requirements.
+Counts are informational: no default length floor, no fixed density, no repetition
+quota, no link quota or FAQ quota. Length/style scores cannot prove thinness,
+readiness or ranking. Review link roles as hub, distinct related question or
+original evidence; FAQ/structured data provides no exposure guarantee.
+
+One linked per-item handoff connects question/owner/reason → source ledger →
+exact selected draft/evidence review → only known editor outcome → supplied
+observations → next review date/reason. Draft, unreviewed, editorially-reviewed,
+local-save-reported, actual editor-confirmed and publication-confirmed are distinct.
+Model text or supplied hashes are not real save/publish proof. Ambiguous
+save/publication remains unknown and is never blindly retried; separate existing
+per-post authorization still applies.
+
+Inventory advice, evidence validation, snapshots/drift/search/citation comparisons
+and supplied Naver metrics validation already exist, not automatic account collectors.
+Optional `views`, `search_visits`, `search_terms` are supplied observations only,
+not universally available; preserve missing/null/0 distinctly, without estimation
+or effect guarantees. Separate supplied observed search terms and reader questions
+from autocomplete/trend hypotheses; never invent volume, rank or verified demand.
+Source/condition changes and discovered errors trigger review; choose a next
+date/reason, not date-only freshness laundering, a fixed schedule or auto-merge/delete/publish.
+
+Optional bounded local advisory interface:
+`<plugin-root>/scripts/autoseo run content_verify.py <draft.md> --workflow <approved-local-workflow.json> --json`.
+The canonical [editorial-evidence.md input contract](../plugins/autoseo/skills/autoseo-writing/references/editorial-evidence.md)
+defines inputs; no fields/output fixtures are invented here. Local report validation
+is separate from actual editor confirmation. It is not permission,
+editor readback, save/publish proof, mandatory JSON ceremony or a full-site audit.
+
+### Platform applicability
+
+Identify owned website, Naver Blog or Tistory before gates. Naver-only use requires
+no separate owned website or HTML/sitemap/robots/canonical/301/JSON-LD/IndexNow
+control. Tistory control is feature/permission-dependent, not server ownership.
+Public crawlability can still be inspected read-only. Mark not-applicable,
+unavailable/permission-required, unmeasured and failed distinctly; not-applicable
+is not pass. Keep native document/source/media validation and actual fresh-save
+checks. Live-account qualification remains release-candidate, not certified by local tests.
+
 `TrendEvidence v1` records market, language, time window, observation time,
 publication time, source group, and optional relative trend values. The helper
 removes tracking-URL duplicates, requires independent source groups for a confirmed

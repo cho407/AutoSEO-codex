@@ -3,6 +3,25 @@
 Use for a new blog article. The user's specific topic, format, language, and existing
 authorization take precedence over these defaults.
 
+Identify owned website, Naver Blog or Tistory before applying gates. Naver-only
+writing requires no separate website or HTML/sitemap/robots/canonical/301/JSON-LD/
+IndexNow control. Tistory control is feature/permission-dependent, not ownership
+of the server. Public crawlability can still be inspected read-only; platform
+rules do not grant technical control. Distinguish `not-applicable`,
+`unavailable/permission-required`, `unmeasured`, and `failed`; not-applicable is not
+pass. Preserve native document/source/media validation and actual fresh-save checks.
+
+Reuse `writing_identity.py questions`, `status`, `show`, `validate`, `save` and
+`reset`, not a second profile manager. Writer basis, audience, goal, voice,
+preferred/avoided terms, CTA, market/language and platform defaults are configurable.
+`content_defaults.goal` and `voice.custom_instructions` can express topic scope and
+exclusions. One-off task instructions override saved defaults without saving them.
+Preview and validate proposed settings before explicit confirmation for save/reset;
+for reset, preview the exact local preference-removal scope. Private blog-style
+selection stays separate via existing `blog_style.py status/show/set-file/reset`.
+Personal values stay outside repo/cache/distribution; no personal topic policy is
+shipped as a product default.
+
 ## Topic and category before drafting
 
 1. Reuse the known blog URL, writer preferences, categories, and recent-post context.
@@ -17,10 +36,11 @@ authorization take precedence over these defaults.
    there is no supplied or established topic, identify the blog's dominant subject
    and intended audience from those titles/categories. Compare candidates within
    that scope; if no stable subject is observable, compare across the target market
-   and language. Reuse an owner-supplied high-intent slot taxonomy when present
-   (for example Tip, housing, stock or IT on Naver and AI or stock on Tistory), but
-   do not ship those slots as defaults for other owners. Never force an unrelated
-   trend into the blog or target page.
+   and language. Reuse an owner-supplied topic taxonomy when present, but never ship
+   a private taxonomy as defaults for other owners. Never force an unrelated trend
+   into the blog or target page. Reuse only a confirmed existing writing identity's
+   `content_defaults.goal` and `voice.custom_instructions` for allowed topics and
+   exclusions; one-off instructions stay temporary and do not save/activate a profile.
 3. For a requested Naver blog article or topic discovery with no supplied or
    established topic, a relevant, current Creator Advisor topic may be a
    high-priority shortlist signal when the owner has authorized that blog's account
@@ -67,6 +87,53 @@ authorization take precedence over these defaults.
    do not open that dialog merely to make a draft appear categorized or claim the
    remote category is set. Never create categories automatically.
 
+## Before drafting: mandatory compact brief
+
+Apply the existing `workflow-playbooks.json` judgments in ordinary writing:
+`question-reframing` identifies the reader task; `article-outline` orders the
+questions and evidence needs; `claim-verification` checks exact claim-source
+support; `topical-coverage-plan` chooses new vs refresh vs merge and one question
+owner; `supporting-page-refresh` preserves distinct supporting intents; then
+`article-draft` produces the shortest complete answer with proof. These are
+mandatory judgments before drafting, not an optional full SEO audit.
+
+The compact brief records the reader question, core answer, reader
+applicability/conditions, sources with reference/as-of dates, cautions and
+uncertainty, specific added value, and relationship to prior posts. Record the
+new/refresh/merge decision and reason. If prior posts or inventory are unknown,
+state the duplicate-intent limitation explicitly instead of claiming a new gap.
+Assign one question owner and distinct related questions to supporting posts; do
+not repeat the same keyword everywhere. Put the answer early and attach source
+needs to the outline before composing prose.
+Review a stable intent key against the actual prior question/answer scope, not title
+similarity. Known same-key owners favor refresh; any merge needs separate review
+and authorization, never automatic deletion or rewriting.
+
+Backlog entries distinguish supplied observed search terms and reader questions
+from autocomplete/trend hypotheses. Never invent volume, rank or verified demand.
+Link roles are hub, distinct related question, or original evidence, each
+relevance-reviewed rather than quota-driven. There is no default length floor,
+link quota or FAQ quota; never infer thinness, readiness or ranking from length or
+style scores. FAQ/structured data does not guarantee search exposure.
+
+Use [editorial-evidence.md](editorial-evidence.md) for the claim ledger and optional
+local `content_verify.py --evidence FILE` review. Nearby citations are heuristic,
+not evidence of direct support. Missing or insufficient evidence permits an
+**unreviewed draft**, never a publication-ready claim. Review completion and
+publication readiness do not grant the editor's separate per-post approval.
+
+Optional bounded local advisory command:
+
+```text
+<plugin-root>/scripts/autoseo run content_verify.py <draft.md> --workflow <approved-local-workflow.json> --json
+```
+
+Use [editorial-evidence.md](editorial-evidence.md) as the canonical **input contract**;
+do not invent workflow fields or output fixtures. Local report validation is
+separate from actual editor confirmation.
+It is not permission, editor readback, save/publish proof, mandatory JSON ceremony
+or a full-site audit for ordinary writing.
+
 ## Bounded result and owner-style sample
 
 When asked to analyze successful, high-visibility or power-blogger style for a
@@ -100,6 +167,36 @@ ranking formula:
    Creator Advisor remains an account-scoped shortlist signal under the rules above,
    never a public trend metric or a substitute for this public-result sample.
 
+## Protection, local polish and semantic re-review
+
+After the evidence-backed draft, follow [im-not-ai-polish.md](im-not-ai-polish.md):
+research/evidence → draft → protection → finding-linked local polish → independent
+semantic/fact re-review → Naver/platform output. Diagnose only concrete awkward
+spans; keep already-natural prose. The existing authorized host may generate a
+candidate under the small pinned im-not-ai rules; no model/API integration or
+upstream runtime is invoked by `content_humanize.py`.
+
+Record exact source-bound protected spans, an explicit proper-name inventory,
+genre/register/voice and the semantic checklist before candidate generation.
+Replay only finding-linked pinned substitutions. The gate freezes sensitive
+lines and locations/multiplicity, not a set of numbers: units, dates, conditions,
+tax/period/hypothetical basis, negation, certainty, quotations, URLs and needed
+headings/lists/tables stay intact. Do not invent personal experience or remove
+useful finance hedges and formatting as supposed style defects.
+
+An independent reviewer compares the complete pair and evidence, covers every
+edit/checklist item and binds original, candidate, protection and rules hashes.
+The author may diagnose and draft, but an author's self-check is not independent
+review. Missing/stale/uncertain review or unsupported changes hold the candidate
+and select the original. Retain exact original/candidate, diff, rules and gate in
+a fresh exclusive reversible local audit, without overwriting prior work.
+
+Re-review/rebind P0 evidence for the selected text before readiness claims; the
+polish gate proves neither source truth nor editor approval. Only the selected
+draft enters the platform document. Upstream numeric deletion and uncertain
+modality gates can be report-only; exit 0 or a low change rate never bypasses
+this review. No authorship-detection, ranking or visibility guarantee.
+
 ## Body and visual deliverables
 
 - Apply [blog-format.md](blog-format.md) once: new drafts use
@@ -111,10 +208,12 @@ ranking formula:
   treat it as a ranking signal. Use `article-readable` for a requested left-aligned
   article; never force new defaults onto old drafts. Styled Tistory documents use
   `format: "auto"`/`"html"`.
-- Write at least **1,500 body characters excluding whitespace** for a new Korean blog
-  article. Count visible prose, headings, and lists; exclude title, markup, URLs,
-  captions, alt text, and source ledger. Report the count after one final polish.
-  Add useful examples or explanation if short, without padding or keyword repetition.
+- Length must be sufficient to answer the reader question; honor explicit user
+  lengths. Count visible prose, headings, and lists; exclude title, markup, URLs,
+  captions, alt text, and source ledger. Report the count after one final polish
+  as informational only, never a generic hard minimum or a padding requirement.
+  Use natural title and first-paragraph wording: no fixed density, no repetition
+  quota. Headings answer distinct related questions.
 - Use a specific title, an answer-first introduction, readable sections, practical
   examples/steps or evidence, and a useful ending. Attribute material claims with
   source links. Adapt the structure to the topic.
@@ -201,5 +300,35 @@ upload/save stops for reconciliation; a local fixture pass cannot certify live U
 
 Return actual save status, available draft link, character count, media placement,
 chosen category (including whether applied or planned), and source ledger. Drafting
-does not publish. If publication is later requested, refresh expired facts and obtain
-the exact per-post final-settings approval required by the editor.
+does not publish. If publication is later requested, resolve incomplete evidence
+review, refresh expired facts, and obtain the exact per-post final-settings approval
+required by the editor. Do not add a global hard gate to editor drivers; a saved
+draft may remain explicitly unreviewed.
+
+## One linked per-item handoff and review
+
+Return one concise summary linking **question / owner / reviewed intent key /
+new-v-refresh reason → source ledger → exact selected draft/evidence review →
+only known editor outcome → supplied observations → next review date/reason**.
+Include the actual media/category details above without duplicating a full audit.
+
+Keep `draft`, `unreviewed`, `editorially-reviewed`, `local-save-reported`,
+`actual editor-confirmed`, and `publication-confirmed` distinct. Model text and
+supplied hashes are not proof of a real save or publication. Use actual fresh
+editor acknowledgement only for editor-confirmed status and actual publication
+confirmation only for publication-confirmed status. Ambiguous save/publication
+remains `unknown`, never blindly retried; separate existing per-post authorization
+still applies. Live-account qualification remains release-candidate, not certified
+by local tests.
+
+Reuse existing inventory advice, evidence validation, snapshots/drift,
+search/citation comparisons and supplied Naver metrics validation. These are
+available tools, not automatic account collectors. Optional `views`,
+`search_visits`, `search_terms` are only supplied observations, not assumed
+universally available. Preserve missing/null/0 distinctly; no estimates or effect
+guarantees. Match scope/period/surface when comparing actual supplied observations.
+
+Review on source/condition changes, discovered errors or newly unanswered reader
+questions. Choose the next review date/reason for this topic; no date-only freshness
+laundering, hard-coded review interval, scheduler, account collection or automatic
+merge/delete/publish. A changed selected draft/evidence invalidates its prior review.

@@ -78,6 +78,26 @@ the repository and cache with mode `0600`, then select it locally with
 checksum-bound to the file; it is not a ranking signal or promise of views. See
 [the blog presentation standard](BLOG_STYLE_STANDARD.md).
 
+Private preferences reuse existing helpers, with no second profile manager:
+
+```text
+<plugin-root>/scripts/autoseo run writing_identity.py questions
+<plugin-root>/scripts/autoseo run writing_identity.py status
+<plugin-root>/scripts/autoseo run writing_identity.py show
+<plugin-root>/scripts/autoseo run writing_identity.py validate <proposed-profile.json>
+<plugin-root>/scripts/autoseo run writing_identity.py save <proposed-profile.json> --confirm
+<plugin-root>/scripts/autoseo run writing_identity.py reset --confirm
+```
+
+Configure writer basis, audience, goal, tone, preferred/avoided terms, CTA,
+market/language and platforms. `content_defaults.goal` and
+`voice.custom_instructions` can express topic scope/exclusions. One-off task
+instructions override saved defaults and remain temporary. Preview and validate
+before explicit confirmation for save/reset; preview the exact reset scope.
+Personal values stay outside repo/cache/distribution. Existing private blog-style
+selection supports `blog_style.py status`, `show`, `set-file` and `reset --confirm`;
+preview the selected file/scope before changing it.
+
 The Naver editor commands use a dedicated visible Chromium profile under
 `AUTOSEO_DATA_DIR`. Login, two-factor authentication, and CAPTCHA remain manual.
 An explicit compose or resume request shows a compact draft scope, then edits and
@@ -99,9 +119,13 @@ manual reconciliation and is never retried automatically. Publication still chec
 the exact draft identity and current fingerprint, then requires the usual
 per-post approval. No real-account success is implied by local browser tests.
 
-New Korean blog articles contain at least 1,500 body characters excluding whitespace,
-with a representative hero image and an explanatory diagram or visual summary.
-Supporting images are added where useful. A requested topic is researched directly;
+New articles answer reader intent directly and sufficiently with support,
+applicability/conditions and genuine added value. Honor explicit user length
+requirements. Counts are informational: no default length floor, no fixed density,
+no repetition quota, no link quota or FAQ quota. Never infer thinness, readiness or
+ranking from length or style scores. Use a representative visual and supporting
+images only where useful, not an image-padding requirement.
+A requested topic is researched directly;
 without one, recent blog topics/categories are sampled once before selecting the
 strongest corroborated current trend in that subject (or across subjects when no
 pattern is observable). Only aggregate author context is retained. The chosen category
@@ -112,6 +136,54 @@ Routine writing loads only the relevant guide and skips release tests/repeated d
 See the [current roadmap](ROADMAP.md) for remaining editor work and the proposed
 search/feed/balanced title-candidate command; the no-topic trend routing above is
 already part of blog mode.
+
+## Ordinary writing handoff and optional local advisory
+
+Before drafting, record the mandatory compact brief: reader question, core answer,
+applicability/conditions, sources with reference/as-of dates, cautions, added value
+and prior-post relation with a reviewed intent key and new-v-refresh reason.
+Reuse `question-reframing`, `article-outline`, `claim-verification`,
+`topical-coverage-plan`, `supporting-page-refresh` and `article-draft`.
+
+Return one concise linked per-item summary: question/owner/reason → source ledger →
+exact selected draft/evidence review → only known editor outcome → supplied
+observations → next review date/reason. Distinguish draft, unreviewed,
+editorially-reviewed, local-save-reported, actual editor-confirmed and
+publication-confirmed. Model text or supplied hashes are not real save/publish proof.
+Ambiguous save/publication remains unknown, never blindly retried; separate
+existing per-post authorization remains.
+
+```text
+<plugin-root>/scripts/autoseo run content_verify.py <draft.md> --workflow <approved-local-workflow.json> --json
+```
+
+The canonical [editorial-evidence.md input contract](../plugins/autoseo/skills/autoseo-writing/references/editorial-evidence.md)
+defines inputs; do not invent fields or output fixtures from this command example.
+Local report validation is separate from actual editor confirmation.
+It is a bounded local advisory report, not permission,
+editor readback, save/publish proof, mandatory JSON ceremony or a full-site audit
+for ordinary writing.
+
+Existing inventory advice, evidence validation, snapshots/drift/search/citation
+comparisons and supplied Naver metrics validation support review, not automatic
+account collection. Optional `views`, `search_visits`, `search_terms` are supplied
+observations only, not universally available; preserve missing/null/0 distinctly.
+Separate supplied observed search terms and reader questions from autocomplete/
+trend hypotheses. No invented volume, rank, verified demand or effect guarantee.
+Link roles are hub, distinct related question or original evidence, relevance-reviewed
+rather than quotas; FAQ/structured data provides no exposure guarantee.
+Source/condition changes and discovered errors trigger review; select a next
+date/reason, not date-only freshness laundering, fixed scheduling or auto-merge/delete/publish.
+
+## Platform applicability before gates
+
+Identify owned website, Naver Blog or Tistory. Naver-only use requires no separate
+owned website or HTML/sitemap/robots/canonical/301/JSON-LD/IndexNow control.
+Tistory control is feature/permission-dependent, not server ownership. Public
+crawlability can still be inspected read-only. Distinguish not-applicable,
+unavailable/permission-required, unmeasured and failed; not-applicable is not pass.
+Keep native document/source/media validation and actual fresh-save checks.
+Live-account qualification remains release-candidate, not certified by local tests.
 
 ## Site and page workflows
 

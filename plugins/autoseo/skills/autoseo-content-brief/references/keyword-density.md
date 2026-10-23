@@ -1,60 +1,74 @@
-<!-- Updated: 2026-04-17 -->
-# Keyword Density and Placement Rules
+<!-- Updated: 2026-10-22 -->
+# Keyword Wording and Placement Review
 
-Internal readability and stuffing heuristic. This is not a Google percentage rule.
+Readability guidance, not a ranking formula. Use **no fixed density** and
+**no repetition quota** for primary, secondary or semantic terms. Word/body counts
+are informational; honor an explicit user length without manufacturing filler.
+There is no default length floor, link quota or FAQ quota. Answer reader intent
+directly and sufficiently with source support, applicability/conditions and genuine
+added value. Never infer thinness, readiness or ranking from length or style scores.
 
-## Primary Keyword Density
+## Primary Topic Wording
 
-**Use check:** Confirm the primary keyword appears naturally in important locations and does not read as forced repetition.
+Make the reader question and answer clear in the title and opening. Exact-match
+phrases are optional when natural wording or a paraphrase communicates the topic
+better. Repetition that does not help the reader should be removed.
 
 | Pattern | Assessment |
 |---------|-----------|
-| Missing from key locations | Review placement. The topic may be unclear. |
-| Natural recurring use | Accept if it reads cleanly for users. |
-| Noticeable repetition | Review required. May read unnaturally. |
-| Forced repetition | Keyword stuffing risk. Rewrite for clarity and usefulness. |
+| Topic unclear | Clarify the question and answer; do not add a keyword quota. |
+| Natural recurring use | Keep where needed for clarity, definitions or comparison. |
+| Noticeable or forced repetition | Rewrite for readability and usefulness. |
 
-**Practical example:** For a 1,000-word article, do not target a quota. Use the primary keyword where it helps users understand the page topic, including headings, body text, and image alt text when relevant.
+## Placement Depends on the Surface
 
-**Diminishing returns:** Early mentions help establish topic context. After that, prioritise placement quality over quantity.
+- **Title and opening:** State the actual reader question naturally. No mandatory
+  front placement, first-100-word rule or exact-match heading count.
+- **Headings:** Organize distinct answer steps and conditions. Do not force the
+  primary term into every section, or require a particular number of mentions.
+- **Image alt text:** Describe a needed informative image accurately. Do not add
+  an image merely to place a keyword; do not stuff alt text. Decorative images
+  need no keyword-bearing description.
+- **Internal links:** Use descriptive anchors for relevant, real supplied posts
+  answering distinct questions. Do not invent URLs or repeat exact-match anchors
+  on every link. Unknown history requires an explicit inventory limitation.
+- **Owned-site fields:** If the actual platform exposes a title tag, H1, URL slug
+  or meta description, use it to describe the content accurately. These controls
+  are not prerequisites for a brief or a claim of search performance.
 
-## Required Placement Locations
+For **Naver**, do **not require** an owned website, title/H1/meta/slug controls,
+sitemap, canonical, 301, robots, JSON-LD, IndexNow or cross-posting. Use only
+capabilities actually available on the user's surface and permitted local inputs.
+Identify owned website, Naver Blog or Tistory first. Tistory control is
+feature/permission-dependent, not server ownership. Public crawlability may be
+inspected read-only; distinguish `not-applicable`, `unavailable/permission-required`,
+`unmeasured`, and `failed`. Not-applicable is not pass. Preserve native document/
+source/media validation, actual fresh-save checks and separate per-post approval.
+FAQ or structured data and arbitrary link counts provide no exposure guarantee.
 
-The primary keyword MUST appear in all of these:
+## Related Concepts, Not Term Counts
 
-1. **Title tag** (near the front, not buried at the end)
-2. **H1 tag** (near the front)
-3. **URL slug** (lowercase, hyphenated)
-4. **Meta description** (naturally integrated)
-5. **First paragraph / first 100 words** (establishes topic immediately)
-6. **At least one image alt text** (reinforces topic for image search)
+Include secondary terms, synonyms and broader concepts only when they answer the
+question, explain a condition, distinguish alternatives or improve comprehension.
+There is no required list size or even distribution. A section brief should name
+the reader subquestion, evidence, conditions and useful comparison—not prescribe
+“mention the primary keyword once” or a heading keyword quota.
 
-## Locations Where It Is NOT Required
+## Before Drafting
 
-- Every H2 or H3 (if the H1 covers the keyword, subheadings carry context naturally through semantic relationship)
-- Every paragraph or section (clustering looks unnatural)
-- Anchor text of every internal link (vary the anchor text)
+Use the mandatory compact brief and authorized local question-inventory guidance in
+[editorial-evidence.md](../../autoseo-writing/references/editorial-evidence.md).
+Record question, answer, conditions, sources/as-of dates, cautions, added value and
+prior-post relation with a reviewed intent key. Retitled or paraphrased versions
+of that intent prioritize refreshing its question owner; distinct reviewed
+questions can use supplied relevant links. Link roles are hub, distinct related
+question, or original evidence, relevance-reviewed rather than quotas. Title
+similarity, density scores and same-document bigrams cannot establish duplicate intent.
 
-## Secondary and Semantic Keywords
+Carry the selected wording into the per-item source/review/editor-outcome handoff,
+not an invented save receipt. Source/condition changes or discovered errors trigger
+review; do not change only a date to make unchanged content appear fresh.
 
-| Type | Count | Usage |
-|------|-------|-------|
-| Closely related terms | 5-8 | Distribute through body content and H2-H6 headings |
-| Broader semantic terms | 10-15 | Cover related concepts and user intent variations |
-| Synonyms | As natural | Improve readability. Do NOT count toward primary density. |
-
-## Distribution Rules
-
-- **Spread evenly** throughout the content. Do not front-load all mentions into the introduction or cluster in one section.
-- **Per-section guidance in briefs:** For each section in a content brief, specify:
-  - Which keyword (primary or secondary) should appear in the heading
-  - Whether the section body should include the primary keyword or a variation
-  - Format: "Use secondary keyword '[term]' in H2. Body: mention primary keyword once."
-
-## Common Mistakes
-
-1. **Exact-match obsession:** Using the exact phrase every time instead of natural variations. Google understands synonyms and related terms.
-2. **Heading stuffing:** Putting the primary keyword in every H2 and H3. One H1 mention plus 1-2 H2 mentions is sufficient.
-3. **Ignoring first 100 words:** The opening paragraph is the highest-value placement after the title and H1.
-4. **Forgetting image alt text:** A free placement opportunity that also helps image search rankings.
-5. **Counting synonyms as density:** "Web design", "website design", and "site design" are different strings. Only count exact-match appearances toward density.
+Check evidence and reader usefulness separately from phrasing. Needed conditions,
+numbers, units, dates and uncertainty must survive rewriting; a cleaner style or
+lower repetition score is not proof of factual support or publication readiness.

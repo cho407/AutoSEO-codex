@@ -27,8 +27,21 @@ description: >
 Generation never invents competitor prices, features, reviews, or claims. Verify
 time-sensitive facts and include a review date.
 
-Create high-converting comparison and alternatives pages that target
-competitive intent keywords with accurate, structured content.
+Answer a real comparison decision with direct sufficient answers, applicability,
+source support and genuine added value. Use the mandatory compact brief and
+reviewed intent-key/new-vs-refresh decision in
+[editorial-evidence.md](../autoseo-writing/references/editorial-evidence.md).
+Honor explicit user length requirements; counts are informational, with no default
+length floor, no fixed density, no repetition quota, no link quota or FAQ quota.
+Length and style scores cannot establish thinness, readiness or ranking.
+
+Apply [shared quality gates](../autoseo/references/quality-gates.md) by surface:
+owned website, Naver Blog or Tistory. Naver-only use needs no separate website or
+HTML/sitemap/robots/canonical/301/JSON-LD/IndexNow control. Tistory control depends
+on feature/permission. Public crawlability remains read-only inspectable.
+Distinguish `not-applicable`, `unavailable/permission-required`, `unmeasured`, and
+`failed`; not-applicable is not pass. Keep native source/media/document checks,
+fresh-save acknowledgement and separate per-post publication approval.
 
 ## Page Types
 
@@ -69,7 +82,7 @@ competitive intent keywords with accurate, structured content.
 ### Data Accuracy Requirements
 - All feature claims must be verifiable from public sources
 - Pricing must be current (include "as of [date]" note)
-- Update frequency: review quarterly or when competitors ship major changes
+- Review on source/condition changes, product changes or discovered errors; choose a next review date/reason
 - Link to source for each competitor data point where possible
 
 ## Schema Markup Recommendations
@@ -133,16 +146,20 @@ competitive intent keywords with accurate, structured content.
 ## Keyword Targeting
 
 ### Comparison Intent Patterns
-| Pattern | Example | Search Volume Signal |
-|---------|---------|---------------------|
-| `[A] vs [B]` | "Slack vs Teams" | High |
-| `[A] alternative` | "Figma alternatives" | High |
-| `[A] alternatives [year]` | "Notion alternatives 2026" | High |
-| `best [category] tools` | "best project management tools" | High |
-| `[A] vs [B] for [use case]` | "AWS vs Azure for startups" | Medium |
-| `[A] review [year]` | "Monday.com review 2026" | Medium |
-| `[A] vs [B] pricing` | "HubSpot vs Salesforce pricing" | Medium |
-| `is [A] better than [B]` | "is Notion better than Confluence" | Medium |
+| Pattern | Generic reader question |
+|---------|-------------------------|
+| `[A] vs [B]` | How do Tool A and Tool B differ for this task? |
+| `[A] alternative` | What meets the need Tool A does not cover? |
+| `[A] alternatives [year]` | Which alternatives fit the current requirements? |
+| `best [category] tools` | Which tool fits these stated criteria? |
+| `[A] vs [B] for [use case]` | Which option fits this use case and constraints? |
+| `[A] review [year]` | What do current evidence and limitations show? |
+| `[A] vs [B] pricing` | What are the costs under comparable conditions? |
+| `is [A] better than [B]` | Better for whom, and on which supported criteria? |
+
+Patterns are hypotheses, not verified demand. Separate supplied observed search
+terms and reader questions from autocomplete/trend hypotheses; do not invent
+volume, rank or demand.
 
 ### Title Tag Formulas
 - X vs Y: `[A] vs [B]: [Key Differentiator] ([Year])`
@@ -151,8 +168,8 @@ competitive intent keywords with accurate, structured content.
 
 ### H1 Patterns
 - Match title tag intent
-- Include primary keyword naturally
-- Keep under 70 characters
+- Describe the actual question naturally; exact-match keyword slots are not required
+- Preview on the actual surface rather than imposing a character limit
 
 ## Conversion-Optimized Layouts
 
@@ -205,10 +222,10 @@ competitive intent keywords with accurate, structured content.
 ### Comparison Page Template
 - `COMPARISON-PAGE.md`: Ready-to-implement page structure with sections
 - Feature matrix table
-- Content outline with word count targets (minimum 1,500 words)
+- Answer-led outline with source needs and optional user-chosen length estimates, never a minimum
 
 ### Schema Markup
-- `comparison-schema.json`: Product/SoftwareApplication/ItemList JSON-LD
+- `comparison-schema.json`: applicable Product/SoftwareApplication/ItemList JSON-LD only where controllable; no exposure guarantee
 
 ### Keyword Strategy
 - Primary and secondary keywords

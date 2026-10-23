@@ -2,9 +2,26 @@
 
 ## Structure Overview
 
-A hub-and-spoke cluster consists of one pillar page (the hub) connected to multiple
-spoke clusters, each containing 2-4 individual posts. The pillar provides broad
-coverage; spokes provide deep dives into subtopics.
+A hub-and-spoke cluster connects an overview (hub) with pages answering distinct
+related questions. Choose the number of pages from reader needs and reviewed
+inventory, not a required cluster size. Refresh an existing question owner before
+proposing a duplicate.
+
+Use the mandatory compact brief and reviewed intent keys in
+[editorial-evidence.md](../../autoseo-writing/references/editorial-evidence.md).
+Answer reader intent with sufficient evidence, applicability/conditions and genuine
+added value. Honor explicit user length requirements. Counts are informational or
+user-chosen estimates: no default length floor, no fixed density, no repetition
+quota, no link quota and no FAQ quota. Do not infer thinness, readiness or ranking
+from length or style scores.
+
+Apply [shared quality gates](../../autoseo/references/quality-gates.md) by surface:
+owned website, Naver Blog or Tistory. Naver-only use requires no separate website
+or HTML/sitemap/robots/canonical/301/JSON-LD/IndexNow control. Tistory control depends
+on feature/permission. Public crawlability remains read-only inspectable.
+Distinguish `not-applicable`, `unavailable/permission-required`, `unmeasured`, and
+`failed`; not-applicable is not pass. Retain native document/source/media checks,
+fresh-save acknowledgement and separate per-post publication approval.
 
 ```
                     [Spoke 1a] --- [Spoke 1b]
@@ -23,35 +40,34 @@ coverage; spokes provide deep dives into subtopics.
 
 | Attribute | Requirement |
 |-----------|-------------|
-| Word count | 2,500-4,000 words |
-| Keyword | Broadest, highest-volume keyword in the set |
-| Content type | Comprehensive overview covering all cluster subtopics |
-| Template | `ultimate-guide` (default) |
-| Internal links | Link to EVERY spoke post in every cluster (mandatory) |
+| Length | Sufficient overview and navigation; counts informational, no floor |
+| Topic | Broad reader task supported by actual evidence, not assumed highest volume |
+| Content type | Overview of relevant distinct questions |
+| Template | Choose for the reader task; `ultimate-guide` only when useful |
+| Internal links | Relevance-reviewed hub navigation to real distinct question owners |
 | Structure | Table of contents, section per cluster, summary per subtopic |
-| Schema | Article + BreadcrumbList + ItemList (listing all cluster pages) |
-| Update frequency | Refresh quarterly or when new spokes are added |
+| Schema | Article + BreadcrumbList + ItemList only where applicable and controllable; no exposure guarantee |
+| Review | Source/condition changes, discovered errors or relevant new questions; choose next date/reason |
 
 ## Spoke Page Specifications
 
 | Attribute | Requirement |
 |-----------|-------------|
-| Word count | 1,200-1,800 words |
-| Keyword | Specific subtopic keyword (unique per post) |
+| Length | Sufficient direct answer and necessary detail, no floor |
+| Topic | Distinct reviewed reader intent; shared vocabulary is not duplication |
 | Content type | Deep-dive into a single subtopic |
 | Template | Selected by intent (see template mapping below) |
-| Internal links | Link to pillar (mandatory) + 2-3 sibling spokes |
-| Schema | Article + BreadcrumbList |
+| Internal links | Useful hub, distinct related question and original evidence targets, no quotas |
+| Schema | Article + BreadcrumbList only where applicable and controllable |
 | Depth | More detailed than the pillar's coverage of the same subtopic |
 
-## Cluster Constraints
+## Cluster Scope
 
-| Constraint | Value |
-|-----------|-------|
-| Clusters per pillar | 2-5 |
-| Posts per cluster | 2-4 |
-| Total posts (including pillar) | 5-21 |
-| Max total estimated words | ~50,000 (pillar + 20 spokes at max) |
+Choose an owner-approved set of useful questions, available evidence and maintainable
+pages. Any word-count or page-count estimates must be explicitly user-chosen planning
+estimates, not completeness or ranking gates. Unknown volume stays unknown, not zero.
+Separate supplied observed search terms and reader questions from autocomplete and
+trend hypotheses; none imply verified demand without the relevant observations.
 
 ## Template Auto-Selection by Intent
 
@@ -74,34 +90,24 @@ coverage; spokes provide deep dives into subtopics.
 
 ## Internal Link Rules
 
-### Mandatory Links
-- Every spoke MUST link to the pillar (at least once in body content)
-- The pillar MUST link to every spoke (in its relevant section)
-- These are non-negotiable -- a cluster without these links is structurally broken
+### Link roles, reviewed for relevance
+- **Hub:** useful overview/navigation for the current reader task.
+- **Distinct related question:** a real supplied or verified page with a different
+  reviewed intent key and useful answer.
+- **Original evidence:** the source supporting the exact claim and conditions.
 
-### Recommended Links
-- Spoke-to-spoke within the same cluster: 2-3 links per post
-- Use contextual anchor text (target keyword or close variant)
-- Place links within body paragraphs, not just in "related posts" sections
-
-### Optional Links
-- Cross-cluster spoke-to-spoke: 0-1 links per post
-- Only when there is a genuine topical bridge between clusters
-- Avoid forcing cross-links that do not add reader value
-
-### Minimum Link Requirements
-- Every post must have at least 3 incoming internal links
-- No orphan pages (every page reachable from pillar within 2 clicks)
-- Anchor text diversity: no single anchor text used for more than 40% of links to a page
+Use descriptive natural anchors and place links where readers need them. Review
+navigation gaps, but do not force every possible cross-link, incoming-link minimum,
+anchor distribution or links-per-post target. Neither link counts nor FAQ or
+structured data guarantee search exposure.
 
 ## Cannibalization Prevention
 
-1. **No two posts share the same primary keyword.** Period.
-2. If SERP overlap between two keywords is 7+, merge into a single post
-3. After clustering, verify uniqueness: list all primary keywords and check for
-   near-duplicates (e.g., "best CRM" and "top CRM software")
-4. If near-duplicates found, either merge the posts or differentiate by intent
-   (e.g., one as "best-of" list, another as "comparison")
+1. Review actual reader questions, answer scopes and stable intent keys, not keywords alone.
+2. Reuse the existing authorized local inventory advice; equal reviewed keys favor refresh.
+3. Treat SERP overlap and title similarity as review hints, not semantic proof.
+4. Propose new vs refresh with a reason and explicit inventory limitations. Any
+   merge/deletion needs separate owner review and authorization; never automate it.
 
 ## JSON-LD Schema Templates
 
@@ -131,7 +137,12 @@ coverage; spokes provide deep dives into subtopics.
 ]
 ```
 
-## cluster-plan.json Schema
+## cluster-plan.json illustration
+
+This is a planning illustration, not a workflow input contract or save/publish
+receipt. Optional `wordCount` values, when supplied, are user-chosen estimates only;
+`volume` requires an actual supplied observation and is omitted when unknown.
+`written` means a local draft exists, not reviewed, editor-confirmed or published.
 
 ```json
 {
@@ -141,9 +152,7 @@ coverage; spokes provide deep dives into subtopics.
   "pillar": {
     "title": "string",
     "keyword": "string",
-    "volume": 0,
     "template": "ultimate-guide",
-    "wordCount": 4000,
     "url": "string",
     "status": "planned|written"
   },
@@ -154,9 +163,7 @@ coverage; spokes provide deep dives into subtopics.
         {
           "title": "string",
           "keyword": "string",
-          "volume": 0,
           "template": "string",
-          "wordCount": 1500,
           "url": "string",
           "status": "planned|written"
         }
@@ -164,7 +171,7 @@ coverage; spokes provide deep dives into subtopics.
     }
   ],
   "links": [
-    { "from": "pillar", "to": "cluster-0-post-0", "type": "mandatory", "anchor": "keyword" }
+    { "from": "pillar", "to": "cluster-0-post-0", "type": "recommended", "anchor": "related question" }
   ],
   "serp_matrix": {
     "keywords": ["string"],

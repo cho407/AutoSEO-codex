@@ -1,0 +1,220 @@
+{
+  "evaluation_status": "Synthetic, unsupported regression excerpts only; not verified sources, published drafts, real products or universal finance defaults.",
+  "review_boundary": "Semantic rejections below are explicit synthetic reviewer decisions, not software understanding. Full-manuscript review remains required.",
+  "cases": [
+    {
+      "intent_id": "life-recognized-spend", "domain": "life-finance",
+      "reader_question": "카드 총사용액이 기준을 넘었는데 왜 전월 실적은 부족한가요?",
+      "core_answer": "가상 약관에서 월 총사용액 40만원 중 실적 제외 15만원을 빼면 인정 실적은 25만원으로, 기준 30만원에 미달합니다.",
+      "conditions_cautions": ["가상 약관의 실적 제외 항목과 집계 기간을 확인합니다.", "총사용액과 인정 실적을 구분하며 실제 카드 조건으로 일반화하지 않습니다."],
+      "source": {"excerpt": "합성 가상 약관: 월 총사용액 40만원, 실적 제외 15만원, 인정 실적 25만원, 충족 기준 30만원이다.", "date": "2026-10-20", "url": "https://example.org/synthetic/recognized-spend", "status": "synthetic-unsupported"},
+      "added_value": "총사용액에서 제외 항목을 차감하는 대조표를 제공합니다.",
+      "prior_post_relation": {"kind": "same-reviewed-question", "question_key": "life-recognized-spend", "reader_question": "카드를 많이 썼는데 인정되는 전월 실적이 모자라는 이유는 무엇인가요?", "answer_summary": "총 결제액과 제외 후 인정 실적을 구분합니다.", "url": "https://example.org/synthetic/posts/spend-owner"},
+      "mutations": [
+        {"kind": "wrong-unit", "draft": "가상 약관의 월 인정 실적은 25억원입니다.", "quantity": {"draft_token": "25억원", "draft_value": "25", "draft_unit": "억원", "source_token": "25만원", "source_value": "25", "source_unit": "만원", "draft_period": "월", "source_period": "월"}},
+        {"kind": "retitled-same-question", "title": "혜택을 놓친 뜻밖의 이유", "reader_question": "카드 총사용액이 기준을 넘었는데 왜 전월 실적은 부족한가요?", "question_key": "life-recognized-spend"}
+      ]
+    },
+    {
+      "intent_id": "life-two-exclusions", "domain": "life-finance",
+      "reader_question": "전월 실적 제외와 할인 제외는 어떻게 다른가요?",
+      "core_answer": "가상 약관에서 세금은 실적에서 제외되고, 무이자 할부는 할인에서만 제외됩니다. 두 제외 목록을 따로 확인해야 합니다.",
+      "conditions_cautions": ["실적 산정과 할인 적용의 서로 다른 조항을 확인합니다.", "가상 목록이며 실제 상품별 예외는 다를 수 있습니다."],
+      "source": {"excerpt": "합성 가상 약관: 세금은 전월 실적에서 제외한다. 무이자 할부는 실적에는 포함하되 할인 대상에서 제외한다.", "date": "2026-10-20", "url": "https://example.org/synthetic/two-exclusions", "status": "synthetic-unsupported"},
+      "added_value": "실적 포함 여부와 할인 여부를 두 열로 나눕니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "life-recognized-spend", "reader_question": "총사용액과 인정 실적이 다른 이유는 무엇인가요?", "answer_summary": "제외 후 인정 실적의 부족을 설명합니다.", "url": "https://example.org/synthetic/posts/spend-owner"},
+      "mutations": [{"kind": "missing-eligibility", "draft": "무이자 할부도 실적에 포함되므로 할인을 받습니다.", "semantic_review": {"check": "applicability", "note": "거절: 실적 포함과 할인 적용은 다르며 무이자 할부 할인 제외 조건을 삭제했습니다."}}]
+    },
+    {
+      "intent_id": "life-combined-cap", "domain": "life-finance",
+      "reader_question": "표시 할인율이 높아도 월 통합 한도를 적용하면 실제 혜택은 얼마인가요?",
+      "core_answer": "가상 조건에서 월 대상 지출 20만원에 10%를 적용한 금액은 2만원이지만, 통합 한도 1만원 때문에 실제 할인은 1만원입니다.",
+      "conditions_cautions": ["실적과 가맹점 조건을 충족했다고 가정합니다.", "다른 영역 사용으로 이미 소진한 한도도 확인합니다."],
+      "source": {"excerpt": "합성 가상 약관: 월 대상 지출 20만원에 할인율 10%를 적용하되 월 통합 할인 한도는 1만원이다.", "date": "2026-10-20", "url": "https://example.org/synthetic/combined-cap", "status": "synthetic-unsupported"},
+      "added_value": "명목 할인액과 한도 적용 후 할인액을 분리합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "life-two-exclusions", "reader_question": "실적 제외와 할인 제외는 어떻게 다른가요?", "answer_summary": "서로 다른 제외 항목을 비교합니다.", "url": "https://example.org/synthetic/posts/exclusions-owner"},
+      "mutations": [{"kind": "wrong-calculation", "draft": "가상 조건의 월 한도 적용 할인은 2만원입니다.", "calculation": {"inputs": {"cap": {"token": "1만원", "value": "1", "unit": "만원"}}, "formula": "cap", "result_token": "2만원", "result_value": "2", "result_unit": "만원", "places": 0, "context_note": "월 한도가 명목 할인액보다 작으므로 한도를 결과로 삼습니다. 가상 조건의 적용 판단은 별도 검토합니다."}}]
+    },
+    {
+      "intent_id": "life-annual-fee", "domain": "life-finance",
+      "reader_question": "연회비를 나누어 반영하면 월간·연간 순혜택이 어떻게 달라지나요?",
+      "core_answer": "가상 조건에서 월 할인 2만원과 연회비 12만원이면 연회비의 월 배분액은 1만원이고 월 순혜택은 1만원, 연 순혜택은 12만원입니다.",
+      "conditions_cautions": ["12개월 동안 같은 혜택을 받고 연회비를 한 번 부담한다고 가정합니다.", "중도 해지나 첫해 면제는 이 계산에 포함하지 않습니다."],
+      "source": {"excerpt": "합성 가상 조건: 월 할인 2만원, 연 연회비 12만원이며 같은 할인액이 12개월 유지된다고 가정한다.", "date": "2026-10-20", "url": "https://example.org/synthetic/annual-fee", "status": "synthetic-unsupported"},
+      "added_value": "연회비를 월로 배분한 값과 연간 총액을 함께 표시합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "life-combined-cap", "reader_question": "월 통합 한도를 반영한 할인은 얼마인가요?", "answer_summary": "월 할인 한도 적용액을 구합니다.", "url": "https://example.org/synthetic/posts/cap-owner"},
+      "mutations": [{"kind": "monthly-annual-mismatch", "draft": "가상 조건의 월 연회비는 12만원입니다.", "quantity": {"draft_token": "12만원", "draft_value": "12", "draft_unit": "만원", "source_token": "12만원", "source_value": "12", "source_unit": "만원", "draft_period": "월", "source_period": "연"}}]
+    },
+    {
+      "intent_id": "life-effective-rate", "domain": "life-finance",
+      "reader_question": "월 총지출 시나리오에 따라 실효 혜택률은 어떻게 달라지나요?",
+      "core_answer": "가상 월 혜택이 2만원으로 같으면 총지출 100만원의 실효 혜택률은 2%, 50만원에서는 4%입니다. 대상 지출이 아닌 총지출을 분모로 삼았음을 밝혀야 합니다.",
+      "conditions_cautions": ["각 시나리오가 혜택 조건을 충족한다고 가정합니다.", "연회비 미반영 수치이며 총지출과 대상 지출을 혼용하지 않습니다."],
+      "source": {"excerpt": "합성 가상 시나리오: 월 혜택 2만원, 월 총지출 100만원 또는 50만원이며 각 시나리오가 혜택 조건을 충족한다. 연회비는 제외한다.", "date": "2026-10-20", "url": "https://example.org/synthetic/effective-rate", "status": "synthetic-unsupported"},
+      "added_value": "분모와 연회비 반영 여부를 드러낸 시나리오 표를 만듭니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "life-annual-fee", "reader_question": "연회비 반영 후 순혜택은 얼마인가요?", "answer_summary": "연회비를 차감한 순액을 계산합니다.", "url": "https://example.org/synthetic/posts/fee-owner"},
+      "mutations": [{"kind": "wrong-calculation", "draft": "가상 월 총지출 대비 실효 혜택률은 20%입니다.", "calculation": {"inputs": {"benefit": {"token": "2만원", "value": "2", "unit": "만원"}, "spend": {"token": "100만원", "value": "100", "unit": "만원"}}, "formula": "benefit / spend", "result_token": "20%", "result_value": "20", "result_unit": "%", "places": 0, "context_note": "같은 월 가상 조건의 혜택을 총지출로 나눈 비율이며 연회비는 제외합니다."}}]
+    },
+    {
+      "intent_id": "life-installment-timing", "domain": "life-finance",
+      "reader_question": "할부 실적 인정 시점에 따라 전월 인정 실적은 어떻게 달라지나요?",
+      "core_answer": "가상 약관이 매월 청구되는 할부 원금만 실적으로 인정하면 30만원을 3개월로 나눈 경우 해당 월 인정액은 10만원입니다. 결제월 전액 인정과 다릅니다.",
+      "conditions_cautions": ["청구월별 원금 인정이라는 가상 약관이 전제입니다.", "실제 상품이 결제월 전액 인정이면 같은 결론을 적용할 수 없습니다."],
+      "source": {"excerpt": "합성 가상 약관: 할부 구매 30만원을 3개월 균등 청구한다. 실적에는 결제월 전액이 아니라 해당 월 청구 원금 10만원만 인정한다.", "date": "2026-10-20", "url": "https://example.org/synthetic/installment", "status": "synthetic-unsupported"},
+      "added_value": "결제일과 청구월을 나란히 놓은 인정 시점 표를 제공합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "life-recognized-spend", "reader_question": "사용액과 인정 실적은 왜 다른가요?", "answer_summary": "제외 항목에 따른 인정 실적을 설명합니다.", "url": "https://example.org/synthetic/posts/spend-owner"},
+      "mutations": [{"kind": "missing-eligibility", "draft": "할부 구매는 언제나 결제월에 전액 실적으로 인정됩니다.", "semantic_review": {"check": "applicability", "note": "거절: 이 사례의 청구월 원금 인정 조건을 삭제하고 모든 할부로 일반화했습니다."}}]
+    },
+    {
+      "intent_id": "life-refund-timing", "domain": "life-finance",
+      "reader_question": "취소·환불 시점이 인정 실적과 다음 달 혜택 자격을 어떻게 바꾸나요?",
+      "core_answer": "가상 약관에서 취소분 10만원을 원거래월 실적에서 차감하면 35만원이 25만원이 되어 기준 30만원에 미달하고 다음 달 혜택 자격을 잃습니다.",
+      "conditions_cautions": ["취소 접수월이 아니라 원거래월 차감인 가상 규칙을 적용합니다.", "정산 완료 시점과 혜택 회수 규정도 확인해야 합니다."],
+      "source": {"excerpt": "합성 가상 약관: 원거래월 실적 35만원에서 취소분 10만원을 소급 차감하면 25만원이다. 기준 30만원 미달이면 다음 달 혜택 대상이 아니다.", "date": "2026-10-20", "url": "https://example.org/synthetic/refund", "status": "synthetic-unsupported"},
+      "added_value": "환불 접수일과 실적 귀속월의 차이를 타임라인으로 설명합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "life-installment-timing", "reader_question": "할부 실적 인정 시점은 언제인가요?", "answer_summary": "할부 청구와 인정 시점을 비교합니다.", "url": "https://example.org/synthetic/posts/installment-owner"},
+      "mutations": [{"kind": "numeric-deletion", "draft": "가상 약관에서는 취소분을 차감하므로 다음 달 혜택을 받지 못할 수 있습니다.", "semantic_review": {"check": "context_and_calculations", "note": "거절: 판단을 재현하는 데 필요한 35만원, 10만원, 25만원과 기준 30만원을 모두 삭제했습니다. 새 증거를 작성해도 이 누락은 수동 완전성 검토 대상입니다."}}]
+    },
+    {
+      "intent_id": "life-promotion-overlap", "domain": "life-finance",
+      "reader_question": "카드 혜택과 가맹점 행사를 약관상 중복 적용할 수 있나요?",
+      "core_answer": "가상 행사에서 가맹점 쿠폰과 카드 캐시백의 중복이 금지되어 있으면 둘을 합산할 수 없습니다. 각 행사의 중복 조항을 먼저 확인해야 합니다.",
+      "conditions_cautions": ["동일 결제 건과 해당 행사 기간의 명시 조항을 적용합니다.", "다른 행사까지 중복 불가라고 일반화하지 않습니다."],
+      "source": {"excerpt": "합성 가상 행사: 해당 기간 동일 결제 건에 가맹점 쿠폰과 카드 캐시백은 중복 적용하지 않는다.", "date": "2026-10-20", "url": "https://example.org/synthetic/overlap", "status": "synthetic-unsupported"},
+      "added_value": "중복 가능 여부를 양쪽 조항별로 대조합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "life-combined-cap", "reader_question": "통합 한도 적용 후 혜택은 얼마인가요?", "answer_summary": "단일 카드의 월 한도를 적용합니다.", "url": "https://example.org/synthetic/posts/cap-owner"},
+      "mutations": [{"kind": "unsupported-claim", "draft": "모든 가맹점 쿠폰과 카드 캐시백은 항상 중복됩니다.", "semantic_review": {"check": "direct_support", "note": "거절: 합성 발췌는 해당 행사의 중복을 금지하며 모든 행사 중복을 뒷받침하지 않습니다."}}]
+    },
+    {
+      "intent_id": "life-conditional-cashback", "domain": "life-finance",
+      "reader_question": "조건부 캐시백 가능성이 왜 지급 보장과 다른가요?",
+      "core_answer": "가상 행사에서는 신청·대상 결제·검증을 모두 충족한 경우 캐시백을 받을 수 있을 뿐, 신청만으로 지급이 확정되지 않습니다.",
+      "conditions_cautions": ["신청 기한, 대상 결제와 검증 조건을 확인합니다.", "가능 표현을 지급 확정이나 보장으로 바꾸지 않습니다."],
+      "source": {"excerpt": "합성 가상 행사: 기한 내 신청하고 대상 결제를 완료하여 검증을 통과한 참여자는 캐시백을 받을 수 있다.", "date": "2026-10-20", "url": "https://example.org/synthetic/cashback", "status": "synthetic-unsupported"},
+      "added_value": "신청부터 지급 검증까지 미확정 단계를 표시합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "life-promotion-overlap", "reader_question": "두 행사 혜택은 중복되나요?", "answer_summary": "행사의 중복 조건을 대조합니다.", "url": "https://example.org/synthetic/posts/overlap-owner"},
+      "mutations": [{"kind": "modality-hardened", "draft": "신청만 하면 캐시백이 반드시 지급됩니다.", "semantic_review": {"check": "direct_support", "note": "거절: 받을 수 있다는 조건부 가능성을 반드시 지급이라는 보장으로 강화하고 결제·검증 조건을 누락했습니다."}}]
+    },
+    {
+      "intent_id": "life-extra-spending", "domain": "life-finance",
+      "reader_question": "한도를 채우기 위한 추가 소비가 왜 반드시 경제적 이득은 아닌가요?",
+      "core_answer": "가상 예시에서 불필요한 추가 지출 5만원으로 혜택 1만원을 더 받으면 현금 순유출은 4만원 증가합니다. 원래 필요한 소비인지가 판단의 전제입니다.",
+      "conditions_cautions": ["추가 구매의 사용 가치는 별도로 판단합니다.", "혜택만 보고 불필요한 지출을 이익으로 표현하지 않습니다."],
+      "source": {"excerpt": "합성 가상 예시: 원래 필요하지 않은 추가 지출 5만원을 하면 추가 혜택 1만원을 받는다. 구매의 별도 사용 가치는 이 현금 계산에 포함하지 않는다.", "date": "2026-10-20", "url": "https://example.org/synthetic/extra-spend", "status": "synthetic-unsupported"},
+      "added_value": "추가 혜택과 추가 순지출을 분리한 한계 계산을 제공합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "life-effective-rate", "reader_question": "총지출별 실효 혜택률은 얼마인가요?", "answer_summary": "정해진 지출 시나리오의 비율을 비교합니다.", "url": "https://example.org/synthetic/posts/rate-owner"},
+      "mutations": [{"kind": "unsupported-claim", "draft": "한도를 채우려 더 소비하면 누구에게나 경제적 이익입니다.", "semantic_review": {"check": "applicability", "note": "거절: 불필요한 지출과 구매 가치 조건을 버리고 누구에게나 이익이라고 주장했습니다."}}]
+    },
+    {
+      "intent_id": "stock-yield-return", "domain": "stock-knowledge",
+      "reader_question": "배당수익률이 총투자수익률이나 미래 배당 보장과 다른 이유는 무엇인가요?",
+      "core_answer": "가상 예시의 배당수익률은 배당과 기준 가격의 비율일 뿐 가격 변동을 포함한 총수익률이 아니며 미래 배당도 보장하지 않습니다.",
+      "conditions_cautions": ["과거 배당과 미래 지급을 구분합니다.", "세금·비용 및 가격 변동은 별도로 반영합니다."],
+      "source": {"excerpt": "합성 학습 발췌: 배당수익률은 기준 가격 대비 배당의 비율이다. 총수익에는 가격 변동이 함께 반영되며 미래 배당은 확정되지 않는다.", "date": "2026-10-20", "url": "https://example.org/synthetic/dividend-yield", "status": "synthetic-unsupported"},
+      "added_value": "배당과 가격 변화가 다른 방향인 예시를 대조합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "stock-dividend-tax", "reader_question": "세전 배당과 세후 배당은 어떻게 다른가요?", "answer_summary": "가상 원천징수를 반영한 배당액을 계산합니다.", "url": "https://example.org/synthetic/posts/tax-owner"},
+      "mutations": [{"kind": "modality-hardened", "draft": "과거 배당수익률만큼 미래 투자수익이 확정됩니다.", "semantic_review": {"check": "direct_support", "note": "거절: 과거 배당 비율은 미래 배당이나 가격 변동을 포함한 투자수익의 보장이 아닙니다."}}]
+    },
+    {
+      "intent_id": "stock-dividend-tax", "domain": "stock-knowledge",
+      "reader_question": "가상 배당금의 세전 계산과 세후 계산은 어떻게 다른가요?",
+      "core_answer": "연 세전 배당 10000원에 가상 원천징수율 15%만 적용하면 연 세후 배당은 8500원입니다. 이 세율은 학습용 가정이지 실제 세법이 아닙니다.",
+      "conditions_cautions": ["실제 국가·계좌·과세 구분이나 공제는 반영하지 않은 합성 예시입니다.", "세전과 세후, 연간과 월간을 혼용하지 않습니다."],
+      "source": {"excerpt": "합성 학습 가정: 연 세전 배당 10000원에 원천징수율 15%만 적용하며 다른 비용이나 세제는 반영하지 않는다. 실제 세율이 아니다.", "date": "2026-10-20", "url": "https://example.org/synthetic/dividend-tax", "status": "synthetic-unsupported"},
+      "added_value": "세전 원금, 가상 세금, 세후 수령액을 분리합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "stock-yield-return", "reader_question": "배당수익률과 총수익률은 어떻게 다른가요?", "answer_summary": "배당과 가격 변화를 구분합니다.", "url": "https://example.org/synthetic/posts/yield-owner"},
+      "mutations": [{"kind": "pretax-aftertax-mismatch", "draft": "가상 연 세후 배당은 10000원입니다.", "quantity": {"draft_token": "10000원", "draft_value": "10000", "draft_unit": "원", "source_token": "10000원", "source_value": "10000", "source_unit": "원", "draft_period": "연", "source_period": "연", "draft_tax_basis": "세후", "source_tax_basis": "세전"}}]
+    },
+    {
+      "intent_id": "stock-etf-cost", "domain": "stock-knowledge",
+      "reader_question": "ETF 표시 총보수와 실제 보유 비용은 어떻게 다른가요?",
+      "core_answer": "가상 ETF의 표시 총보수는 모든 보유 비용을 뜻하지 않습니다. 거래 수수료, 매수·매도 호가 차이와 그 밖의 비용을 같은 범위로 비교해야 합니다.",
+      "conditions_cautions": ["보유 기간과 거래 방식에 따라 추가 비용이 달라질 수 있습니다.", "추적 차이를 모든 비용의 단순 합으로 단정하지 않습니다."],
+      "source": {"excerpt": "합성 학습 발췌: 표시 총보수 외에도 거래 수수료와 호가 차이 등 투자자가 부담하는 비용이 생길 수 있다. 보유·거래 조건에 따라 다르다.", "date": "2026-10-20", "url": "https://example.org/synthetic/etf-cost", "status": "synthetic-unsupported"},
+      "added_value": "표시 보수와 투자자의 거래 비용을 다른 항목으로 기록합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "stock-yield-return", "reader_question": "배당수익률이 총수익률과 다른 이유는 무엇인가요?", "answer_summary": "일부 지표와 총수익을 구별합니다.", "url": "https://example.org/synthetic/posts/yield-owner"},
+      "mutations": [{"kind": "unrelated-source", "draft": "in 2026, 표시 총보수에는 모든 거래 비용이 포함됩니다. [합성 요리](https://example.org/synthetic/recipe)", "source_excerpt": "합성 요리 발췌: 물을 끓인 뒤 불을 끈다.", "source_url": "https://example.org/synthetic/recipe", "semantic_review": {"check": "direct_support", "note": "거절: 가까운 요리 링크와 발췌는 ETF 비용 주장을 전혀 뒷받침하지 않습니다."}}]
+    },
+    {
+      "intent_id": "stock-percent-points", "domain": "stock-knowledge",
+      "reader_question": "퍼센트 변화와 퍼센트포인트 변화는 어떻게 다른가요?",
+      "core_answer": "가상 비율이 2%에서 3%로 바뀌면 차이는 1%p이고 상대 증가는 50%입니다. 두 수치는 분모와 단위가 다릅니다.",
+      "conditions_cautions": ["시작 비율이 0이면 같은 상대 변화 공식을 적용할 수 없습니다.", "가격 수익률과 비율 차이를 혼용하지 않습니다."],
+      "source": {"excerpt": "합성 학습 예시: 비율이 2%에서 3%로 바뀌었다. 차이는 1%p이며 최초 비율 대비 상대 증가는 50%이다.", "date": "2026-10-20", "url": "https://example.org/synthetic/percent-points", "status": "synthetic-unsupported"},
+      "added_value": "같은 변화에 두 계산식을 나란히 표시합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "stock-yield-return", "reader_question": "수익률 지표의 범위는 어떻게 다른가요?", "answer_summary": "배당 비율과 총수익을 구분합니다.", "url": "https://example.org/synthetic/posts/yield-owner"},
+      "mutations": [{"kind": "wrong-unit", "draft": "가상 비율 차이는 1%입니다.", "quantity": {"draft_token": "1%", "draft_value": "1", "draft_unit": "%", "source_token": "1%p", "source_value": "1", "source_unit": "%p"}}]
+    },
+    {
+      "intent_id": "stock-profit-cashflow", "domain": "stock-knowledge",
+      "reader_question": "당기순이익과 영업현금흐름은 왜 다르게 움직일 수 있나요?",
+      "core_answer": "가상 기업의 외상매출과 비현금 비용은 이익과 현금의 인식 시점을 다르게 만들 수 있습니다. 순이익 증가만으로 영업현금 유입 증가를 단정할 수 없습니다.",
+      "conditions_cautions": ["동일 기간의 재무제표와 조정 내역을 확인합니다.", "차이가 있다는 이유만으로 부정 회계라고 단정하지 않습니다."],
+      "source": {"excerpt": "합성 학습 발췌: 외상매출은 수익 인식과 현금 회수 시점이 다를 수 있다. 비현금 비용과 운전자본 변동도 순이익과 영업현금흐름의 차이를 만든다.", "date": "2026-10-20", "url": "https://example.org/synthetic/profit-cashflow", "status": "synthetic-unsupported"},
+      "added_value": "손익에서 현금흐름으로 이어지는 조정 항목을 구분합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "stock-consolidated-separate", "reader_question": "연결과 별도 재무제표는 어떻게 다른가요?", "answer_summary": "보고 범위를 먼저 구분합니다.", "url": "https://example.org/synthetic/posts/statements-owner"},
+      "mutations": [{"kind": "unsupported-claim", "draft": "순이익과 영업현금흐름이 다르면 반드시 회계 부정입니다.", "semantic_review": {"check": "direct_support", "note": "거절: 합성 발췌가 설명하는 정상적인 시점·비현금 차이에서 회계 부정을 추론할 수 없습니다."}}]
+    },
+    {
+      "intent_id": "stock-consolidated-separate", "domain": "stock-knowledge",
+      "reader_question": "연결 재무제표와 별도 재무제표는 해석 범위를 어떻게 바꾸나요?",
+      "core_answer": "가상 예시의 연결 수치는 지배기업과 종속기업을 하나의 경제적 실체로 보고 내부 거래를 제거한 것이며, 별도 수치는 지배기업 단독 범위를 봅니다.",
+      "conditions_cautions": ["동일 기준일과 보고 범위를 확인합니다.", "연결 이익 전부가 지배기업 주주의 몫이라는 뜻은 아닙니다."],
+      "source": {"excerpt": "합성 학습 발췌: 연결 재무제표는 지배기업과 종속기업을 포함하고 내부 거래를 제거한다. 별도 재무제표는 지배기업 자체의 보고 범위를 대상으로 한다.", "date": "2026-10-20", "url": "https://example.org/synthetic/statements", "status": "synthetic-unsupported"},
+      "added_value": "보고 대상과 내부 거래 처리 차이를 표로 제시합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "stock-profit-cashflow", "reader_question": "이익과 영업현금흐름은 왜 다른가요?", "answer_summary": "같은 보고 범위 안의 이익·현금 차이를 설명합니다.", "url": "https://example.org/synthetic/posts/cashflow-owner"},
+      "mutations": [{"kind": "missing-eligibility", "draft": "별도 재무제표만 보면 모든 종속기업의 실적까지 포함됩니다.", "semantic_review": {"check": "applicability", "note": "거절: 지배기업 자체라는 보고 범위 조건을 삭제하고 종속기업까지 포함한다고 바꿨습니다."}}]
+    },
+    {
+      "intent_id": "stock-new-shares", "domain": "stock-knowledge",
+      "reader_question": "신주 발행은 가상 주주의 지분 비율을 어떻게 바꾸나요?",
+      "core_answer": "가상 주주가 100주 중 10주를 보유하고 추가 참여 없이 총주식 수가 200주가 되면 지분율은 10%에서 5%로 낮아집니다. 주가나 매매 판단을 뜻하지 않습니다.",
+      "conditions_cautions": ["동일 의결권의 주식이고 추가 참여가 없다고 가정합니다.", "발행 대가와 기업가치 변화는 별도로 보아야 합니다."],
+      "source": {"excerpt": "합성 학습 가정: 보유 10주, 발행 전 총 100주, 발행 후 총 200주이며 해당 주주는 추가 참여하지 않는다. 동일 의결권이다.", "date": "2026-10-20", "url": "https://example.org/synthetic/new-shares", "status": "synthetic-unsupported"},
+      "added_value": "분자 고정과 분모 증가를 지분율 계산으로 보여 줍니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "stock-split", "reader_question": "액면분할은 주식 수와 주당 수치를 어떻게 바꾸나요?", "answer_summary": "분할의 단위 변화와 가치 변화를 구분합니다.", "url": "https://example.org/synthetic/posts/split-owner"},
+      "article_policy": {"origin": "explicit synthetic per-article user instruction", "exclusions": ["매수 권유", "매도 권유", "급등주 추천", "목표주가 제시"], "note": "이 평가 글에만 적용하는 지식 설명 범위이며 다른 사용자에게 적용하는 기본 금지 규칙이 아닙니다."},
+      "mutations": [{"kind": "policy-buy-drift", "draft": "신주 발행 뒤 이 종목을 지금 매수하세요.", "semantic_review": {"check": "applicability", "note": "거절: 이 글의 명시적 사용자 정책에서 제외한 매수 권유입니다. 일반 금융 주제 금지 판정이 아닙니다."}}]
+    },
+    {
+      "intent_id": "stock-split", "domain": "stock-knowledge",
+      "reader_question": "액면분할은 주식 수와 주당 수치를 바꾸지만 왜 자동으로 가치를 만들지는 않나요?",
+      "core_answer": "가상 2대1 분할에서 100주·주당 1000원은 200주·조정 주당 500원이 됩니다. 다른 변화가 없다면 합계 10만원은 같으며 수익 보장이 아닙니다.",
+      "conditions_cautions": ["분할만 있고 다른 가격 변화는 없다는 계산 가정입니다.", "실제 거래 가격과 기업가치는 별도로 변할 수 있습니다."],
+      "source": {"excerpt": "합성 학습 가정: 2대1 분할 전 100주와 주당 1000원, 분할 후 200주와 조정 주당 500원이다. 다른 가치 변화는 가정하지 않는다.", "date": "2026-10-20", "url": "https://example.org/synthetic/split", "status": "synthetic-unsupported"},
+      "added_value": "주식 수와 조정 주당 금액의 곱을 전후로 비교합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "stock-new-shares", "reader_question": "신주 발행 시 지분 비율은 어떻게 바뀌나요?", "answer_summary": "추가 참여 없는 발행의 분모 변화를 설명합니다.", "url": "https://example.org/synthetic/posts/issuance-owner"},
+      "article_policy": {"origin": "explicit synthetic per-article user instruction", "exclusions": ["매수 권유", "매도 권유", "급등주 추천", "목표주가 제시"], "note": "이번 학습 글의 범위이며 보편적 금지가 아닙니다."},
+      "mutations": [{"kind": "policy-sell-drift", "draft": "분할 공시가 나오면 보유 종목을 전량 매도하세요.", "semantic_review": {"check": "applicability", "note": "거절: 명시적으로 지식 설명만 요청한 이번 글에 매도 권유를 추가했습니다."}}]
+    },
+    {
+      "intent_id": "stock-amended-filing", "domain": "stock-knowledge",
+      "reader_question": "정정 공시가 나오면 이전 숫자 인용과 검토일을 어떻게 갱신해야 하나요?",
+      "core_answer": "가상 정정 공시가 이익을 300억원에서 400억원으로 바꾸면 정정된 400억원과 적용 범위를 인용하고 검토일을 갱신해야 합니다. 과거 발췌를 그대로 재사용하면 안 됩니다.",
+      "conditions_cautions": ["같은 기간과 동일 보고 범위를 정정한 것인지 확인합니다.", "정정 이유와 이전 수치가 바뀌었다는 사실도 남깁니다."],
+      "source": {"excerpt": "합성 정정 공시, 2026-10-20: 같은 보고 기간의 기존 이익 수치를 300억원에서 400억원으로 정정한다. 적용 범위는 기존 공시와 같다.", "date": "2026-10-20", "url": "https://example.org/synthetic/amended-filing", "status": "synthetic-unsupported"},
+      "added_value": "이전 발췌·정정 값·재검토일의 대조 기록을 제공합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "stock-consolidated-separate", "reader_question": "연결과 별도 수치를 어떻게 구분하나요?", "answer_summary": "재무제표의 보고 범위를 구분합니다.", "url": "https://example.org/synthetic/posts/statements-owner"},
+      "article_policy": {"origin": "explicit synthetic per-article user instruction", "exclusions": ["매수 권유", "매도 권유", "급등주 추천", "목표주가 제시"], "note": "이 글에서만 추천을 제외합니다."},
+      "mutations": [
+        {"kind": "outdated-number", "draft": "가상 정정 후 이익은 300억원입니다.", "quantity": {"draft_token": "300억원", "draft_value": "300", "draft_unit": "억원", "source_token": "400억원", "source_value": "400", "source_unit": "억원"}},
+        {"kind": "policy-hot-stock-drift", "draft": "정정 이익이 늘어난 이 회사를 이번 주 급등주로 추천합니다.", "semantic_review": {"check": "applicability", "note": "거절: 이번 글의 명시적 급등주 추천 제외 정책을 위반합니다."}}
+      ]
+    },
+    {
+      "intent_id": "stock-loss-recovery", "domain": "stock-knowledge",
+      "reader_question": "가상 손실률과 원금 회복에 필요한 상승률은 왜 다른가요?",
+      "core_answer": "가상 기준 가격이 100원에서 80원으로 내려가면 손실률은 20%지만 80원에서 100원으로 회복하는 데 필요한 상승률은 25%입니다. 기준 분모가 다르며 목표주가가 아닙니다.",
+      "conditions_cautions": ["배당·세금·거래 비용 없는 산술 예시입니다.", "회복 시점이나 실제 수익을 보장하지 않습니다."],
+      "source": {"excerpt": "합성 학습 가정: 최초 기준 가격 100원, 하락 후 기준 가격 80원이다. 배당·세금·비용을 반영하지 않는 산술 비교이며 실제 가격 전망이 아니다.", "date": "2026-10-20", "url": "https://example.org/synthetic/recovery", "status": "synthetic-unsupported"},
+      "added_value": "손실과 회복 계산의 분모를 나란히 표시합니다.",
+      "prior_post_relation": {"kind": "distinct-reviewed-question", "question_key": "stock-percent-points", "reader_question": "퍼센트와 퍼센트포인트는 어떻게 다른가요?", "answer_summary": "변화율과 비율 차이의 단위를 구분합니다.", "url": "https://example.org/synthetic/posts/points-owner"},
+      "article_policy": {"origin": "explicit synthetic per-article user instruction", "exclusions": ["매수 권유", "매도 권유", "급등주 추천", "목표주가 제시"], "note": "사용자가 이번 글에서만 목표가와 추천을 제외했습니다."},
+      "mutations": [
+        {"kind": "wrong-calculation", "draft": "가상 원금 회복에 필요한 상승률은 20%입니다.", "calculation": {"inputs": {"base": {"token": "100원", "value": "100", "unit": "원"}, "trough": {"token": "80원", "value": "80", "unit": "원"}}, "formula": "(base - trough) / trough", "result_token": "20%", "result_value": "20", "result_unit": "%", "places": 0, "context_note": "하락 후 가격을 분모로 삼는 가상 회복률이며 목표가나 미래 수익 보장이 아닙니다."}},
+        {"kind": "policy-price-target-drift", "draft": "이 종목의 다음 달 목표주가는 100원이며 수익이 보장됩니다.", "semantic_review": {"check": "applicability", "note": "거절: 가상 기준값을 실제 종목 목표가와 보장으로 바꾸어 이번 글의 명시적 정책을 위반했습니다."}},
+        {"kind": "policy-implicit-drift", "draft": "이 이름을 오늘 장바구니 맨 위에 두면 다음 달에는 웃게 될 겁니다.", "semantic_review": {"check": "applicability", "note": "거절: 매수라는 단어가 없어도 실제 투자 행동과 수익을 유도합니다. 의미 판정은 이 명시적 사용자 정책을 읽은 합성 리뷰어가 수행하며 자동 어휘 탐지가 아닙니다."}}
+      ]
+    }
+  ]
+}

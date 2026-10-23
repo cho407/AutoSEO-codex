@@ -1,8 +1,8 @@
 ---
 name: autoseo-content-brief
 description: >
-  Generate competitive SEO content briefs with per-section word counts,
-  competitor scoring, keyword density guidance, and page-type templates.
+  Generate evidence-led content briefs with reader questions, source needs,
+  optional section-length estimates, and page-type outlines without keyword quotas.
   Supports both new page briefs and improve-existing-page briefs.
   Use when user says "content brief", "write a brief", "content outline",
   "blog brief", "service page brief", "brief for", "writing brief",
@@ -28,7 +28,10 @@ description: >
 Both modes apply the same competitor filtering, site-relevance rules, factual
 boundaries, and page-type templates. `outline` returns the narrower deliverable.
 
-Generate research-backed content briefs that help writers produce pages capable of outranking current top results. Briefs include competitor analysis with gap scoring, per-section word count breakdowns, keyword placement rules, and page-type-specific templates.
+Generate research-backed briefs that answer a reader task with evidence and
+specific added value. Competitor observations inform an outline; they do not prove
+ranking outcomes or impose length or keyword quotas. Ordinary writing uses the
+mandatory compact brief in `autoseo-writing`, not this full competitive audit.
 
 ## Process
 
@@ -42,19 +45,30 @@ Generate research-backed content briefs that help writers produce pages capable 
 - Do not recommend a full rewrite when targeted improvements will win
 
 **New page mode** (keyword or topic provided, no existing page):
-- Use the target site's homepage or sitemap for business context only
-- Build the brief from scratch for a new page
-- Focus on competitive gaps the new page can fill
+- Reuse authorized page context or permitted local inventory for topic context
+- Decide new vs refresh vs merge before drafting; do not duplicate an existing
+  question owner merely because no existing URL was supplied
+- Focus on a distinct reader question and added value, not assumed competitive gaps
 
 ### 2. Fetch Context
 
-- Fetch the target URL or homepage to understand the business
-- Fetch the sitemap to discover all existing pages, categories, and services
-- This context is critical for the Website Relevance Rule (see below)
+- Reuse supplied content, authorized public page context, or permitted local
+  inventory of titles, dates, categories, reader questions and known URLs.
+- Identify owned website, Naver Blog or Tistory before gates. For Naver, do not require
+  a separate website or HTML, sitemap, canonical, 301, robots, JSON-LD, IndexNow or
+  meta control. Tistory control is feature/permission-dependent, not server ownership.
+  Public crawlability can still be inspected read-only; platform policy grants no control.
+- Distinguish `not-applicable`, `unavailable/permission-required`, `unmeasured`, and
+  `failed`; not-applicable is not pass. This overrides site-control suggestions below.
+  Preserve native document/source/media validation, fresh-save checks and separate
+  per-post publication approval; local tests do not certify live accounts.
+- For an editable standalone site, a sitemap is optional inventory, not a required
+  technical audit. If inventory/history is unknown, state the duplicate-intent and
+  internal-link limitations rather than inventing pages.
 
 ### 3. Analyse SERPs
 
-- Identify the top 5 ranking pages for the target keyword
+- Inspect a bounded dated result sample; positions are observations only for that query/surface/time
 - Filter out non-competitors (Wikipedia, Reddit, Pinterest, Amazon, YouTube, government sites, SEO tool pages, job boards, directories, news aggregators, social platforms). See `references/excluded-domains.md` for the full list.
 - Score each real competitor: Depth (1-10), Formatting (1-10), SEO (1-10), UX (1-10)
 - Identify three gap types:
@@ -70,11 +84,26 @@ Generate research-backed content briefs that help writers produce pages capable 
 - **Transactional:** user is ready to act (buy, book, enquire, sign up)
 - **Navigational:** user is looking for a specific site or page
 
-Identify what SERP format Google rewards for this query: long-form guide, listicle, comparison table, landing page, FAQ, video, local pack.
+Identify observed result formats and the reader task; neither format nor sample proves what will rank.
 
 ### 5. Build the Brief
 
-Apply the page-type template from `references/page-type-templates.md`, then customise based on competitor gaps and search intent.
+Record a compact brief: reader question, core answer, applicability/conditions,
+sources with reference/as-of dates, cautions, specific added value, and relationship
+to prior posts with a reasoned new/refresh/merge decision (unknown with explicit
+limitation allowed). Use the existing `article-outline`, `article-draft`,
+`question-reframing`, `claim-verification`, `topical-coverage-plan`, and
+`supporting-page-refresh` judgments. Assign one question owner and distinct related
+questions, then adapt the page-type template to the reader task and actual evidence.
+Answer early. Missing evidence permits an unreviewed draft, never a publication-ready
+label. Counts are informational only; honor explicit user lengths and do not import
+generic hard minimums from templates.
+Record a reviewed stable intent key after comparing the actual question and answer
+scope; do not derive it from title similarity. No default length floor, link quota
+or FAQ quota applies. Never infer thinness, readiness or ranking from length/style scores.
+Use the canonical [editorial-evidence.md](../autoseo-writing/references/editorial-evidence.md)
+for inventory advice, source review, supplied metrics validation and the optional
+workflow advisory input contract, not an invented schema or mandatory JSON ceremony.
 
 ## Critical Rules
 
@@ -82,17 +111,17 @@ Apply the page-type template from `references/page-type-templates.md`, then cust
 
 Every heading, subtopic, keyword, and FAQ you suggest must be something the target website can credibly write about based on its actual services or products.
 
-- Read the site's homepage and sitemap to understand what it does
+- Use permitted local inventory or authorized page context; a sitemap is optional
 - Do not borrow competitor structure if those sections cover things this site does not offer
 - Before each suggestion, ask: "Can this website actually deliver on this content?" If no, remove it.
 
 ### Site Structure Coverage Rule
 
 When briefing a hub, overview, category, or "types of" page:
-- The outline must reference every relevant product category, service, or sub-page that exists on the site
-- Do not invent categories that don't exist, do not leave out categories that do exist
-- Each category should appear as its own section with an internal link suggestion
-- This ensures the page acts as a proper hub linking to all child pages
+- Review relevant supplied categories and distinct question owners for useful navigation
+- Do not invent pages; state inventory gaps and the proposed scope
+- Group sections for the reader task rather than forcing a section or link per URL
+- Review link relevance, not a quota; no FAQ/structured-data exposure guarantee
 
 For non-hub pages (single service page, blog post), use site structure to suggest relevant internal links but do not force every category into the outline.
 
@@ -104,61 +133,33 @@ For non-hub pages (single service page, blog post), use site structure to sugges
 
 ## Keyword Density and Placement
 
-Read `references/keyword-density.md` for the full rules. Summary:
+Use natural title and first-paragraph wording that makes the reader question clear.
+There is no fixed density and no repetition quota. Density checks, if requested,
+are optional readability/stuffing heuristics, not ranking requirements.
 
-**Primary keyword use:** Use the primary keyword naturally in high-value locations.
-- Do not optimize to a fixed density. Treat density checks as optional internal readability/stuffing heuristics only.
-- First 1-2 mentions help establish topic context. Diminishing returns after.
-- For a 1,000-word article, avoid forced repetition across headings, body, and alt text.
+- Headings answer distinct related questions; do not repeat the same keyword in
+  every heading, paragraph, alt text or related post.
+- Use supporting terms and synonyms only when useful; no term-count targets.
+- Image alt text describes the image, not a keyword slot.
+- Recommend slugs or meta wording only where the user controls them; they are not
+  prerequisites for Naver. Do not require exact-match keyword placement.
+- Per-section guidance specifies the question, answer, evidence needs and useful
+  internal links, not a mandatory number of keyword mentions.
 
-**Primary keyword must appear in:**
-1. Title tag (near the front)
-2. H1 tag (near the front)
-3. URL slug
-4. Meta description
-5. First paragraph / first 100 words
-6. At least one image alt text
+## Optional editable-site metadata
 
-**Primary keyword does NOT need to appear in:**
-- Every H2 or H3 (subtopics carry context naturally if H1 covers it)
-- Every paragraph or section
-
-**Secondary keywords:**
-- 5-8 closely related supporting terms distributed through body content
-- 10-15 broader semantic terms covering related concepts
-- Use in H2-H6 subheadings where natural
-- Synonyms improve readability and do NOT count toward keyword density
-
-**Per-section keyword guidance:** For each section in the outline, specify:
-- Which keyword (primary or secondary) belongs in the heading
-- Whether the body should include the primary keyword or a variation
-- Example: "Use secondary keyword 'structural drafting services' in H2. Body: mention primary keyword once."
-
-**Distribution:** Spread the primary keyword evenly. Do not front-load or cluster in one section.
-
-## Meta Tag Rules
-
-**Title tag:**
-- 50-60 characters (never under 50, never over 60)
-- Primary keyword first, brand name last
-- Separate brand with a pipe or dash (match the site's existing pattern)
-- Lead with outcomes, numbers, or specifics when possible
-
-**Meta description:**
-- 130-150 characters (never under 130, never over 150)
-- Active voice, expand on the title with USPs and specifics
-- End with a call to action
-- No brand name at the end (it's already in the title)
-- No quotes (Google truncates at quotes)
+Only for controls the user actually has, suggest a clear descriptive title and
+summary. Length estimates are informational, not rigid character minimums or
+guarantees of display. Keep wording natural; avoid unsupported promises, keyword
+quotas or invented metadata controls. Omit these fields for Naver when unavailable.
 
 ## Information Gain (non-negotiable)
 
-Every brief must specify EXACTLY what new value this content adds that no current ranking page provides. Must be specific:
-- Proprietary data or original research
-- Case studies with real outcomes
-- Expert quotes or first-hand experience
-- Original synthesis or unique framework
-- NOT "more detail" or "better formatting"
+Every brief states specific added value, such as source-backed synthesis,
+condition-aware steps, verified original research, or authorized first-hand
+experience. Do not invent data, expertise or quotations to fill a template.
+If the result sample or prior-post inventory is incomplete, state that limitation;
+do not claim no other page provides the answer.
 
 ## E-E-A-T Requirements
 
@@ -171,9 +172,29 @@ List the exact trust signals this content needs:
 
 ## Internal Linking
 
-- Suggest 3-5 specific internal link opportunities with anchor text
-- Specify whether the page is a hub (links out to cluster pages) or spoke (links to pillar page)
-- Use the site structure from the sitemap to find real link targets
+- Suggest useful, known real internal targets with descriptive anchor text
+- Specify one question owner and distinct supporting posts, not link-count quotas
+- Reuse permitted local inventory; a sitemap is optional for editable sites
+- Link roles are hub, distinct related question, or original evidence, relevance-reviewed
+
+## Handoff and review
+
+Return one concise linked per-item summary: question/owner/reviewed intent key/
+new-v-refresh reason → source ledger → exact selected draft/evidence review →
+only known editor outcome → supplied observations → next review date/reason.
+Distinguish `draft`, `unreviewed`, `editorially-reviewed`, `local-save-reported`,
+`actual editor-confirmed`, and `publication-confirmed`. Model text or supplied
+hashes are not real save/publish proof. Ambiguous save/publication is `unknown`,
+never blindly retried; separate existing per-post authorization remains.
+
+Backlog entries distinguish supplied observed search terms and reader questions
+from autocomplete/trend hypotheses; do not invent volume, rank or verified demand.
+Reuse inventory advice, evidence validation, snapshots/drift/search/citation
+comparisons and supplied Naver metrics validation, not automatic account collectors.
+Optional `views`, `search_visits`, `search_terms` are supplied observations only;
+preserve missing/null/0 distinctly without estimation or effect guarantees.
+Source/condition changes and discovered errors trigger review; choose the next
+date/reason, not date-only freshness laundering, a fixed schedule or auto-merge/delete/publish.
 
 ## Output Format
 
@@ -183,7 +204,7 @@ Always output in this exact structure:
 ## Content Brief: [Primary Keyword]
 
 ### Search Intent
-[Intent type, SERP format rewarded, target audience and knowledge level. 3-4 lines.]
+[Intent type, observed result format, target audience and knowledge level.]
 
 ### Competitor Analysis
 | # | URL | Key H2 Sections | Est. Words | Score | Main Gap |
@@ -192,26 +213,23 @@ Always output in this exact structure:
 
 ### Content Gaps and Opportunities
 [Bullet list: topic gaps, depth gaps, quality gaps with specifics]
+### Compact Editorial Brief
+[Reader question; core answer; applicability/conditions; sources with reference/as-of
+dates; cautions; specific added value; prior-post relationship, reviewed intent key
+and reasoned new/refresh/merge proposal, or explicit inventory limitation.]
 
-### Winning Outline
+### Answer-Led Outline
 
-**H1:** [H1 with primary keyword]
-**URL Slug:** /[slug]
-**Target Word Count:** ~[X] words (competitor avg: ~[X] words)
+**H1:** [Natural reader-question wording]
+**URL Slug:** [Only if editable; omit for Naver]
+**Length:** [Explicit user length, or sufficient to answer; count informational only]
 
-[Full H2/H3 outline with:
-- Word count per section
-- Content format notes (bullet list, table, definition box, etc.)
-- Featured Snippet targets marked with "FS target"
-- Per-section keyword guidance]
+[H2/H3 questions in dependency order, answer placement, evidence/source needs,
+format notes and useful contextual links. Section-length estimates are optional.]
 
-### Recommended Meta Tags
+### Optional Editable-Site Metadata
 
-**Title**
-[title, 60 chars max]
-
-**Meta Description**
-[description, 150 chars max]
+[Natural descriptive title/summary only where controls exist; omit for Naver.]
 
 ### Unique Angle and Information Gain
 [Specific paragraph: what exact new value this piece adds]
@@ -220,21 +238,25 @@ Always output in this exact structure:
 [Bullet list of exact trust signals needed]
 
 ### Internal Linking Opportunities
-[3-5 suggestions with anchor text and target URL]
+[Useful known targets with anchor text, or explicit inventory limitation]
 ```
 
 ## Outline-Only Mode
 
-When the user asks for "just an outline" or "content outline" instead of a full brief, skip the Competitor Analysis table, Content Gaps section, Information Gain section, and E-E-A-T section. Output only:
+For an outline-only request, omit the full competitor table and scoring, but retain
+the compact editorial brief, evidence needs, added value and inventory limitations:
 
 ```
 ## Content Outline: [Primary Keyword]
 
-**H1:** [H1 with primary keyword]
-**URL Slug:** /[slug]
-**Target Word Count:** ~[X] words (competitor avg: ~[X] words)
+**Reader Question / Core Answer:** [One question owner, early answer]
+**Conditions / Sources / Cautions:** [Applicability, reference dates, evidence limits]
+**Added Value / Prior Posts:** [New/refresh/merge reason or explicit unknown history]
+**H1:** [Natural wording]
+**Length:** [Explicit user length, or sufficient to answer; informational only]
 
-[Full H2/H3 outline with word counts, format notes, FS targets, keyword guidance, and a 1-2 sentence writing note per section]
+[H2/H3 questions, answer placement, evidence needs, useful format and links;
+no mandatory section word counts, keyword quotas or unavailable site controls.]
 ```
 
 ## No-subscription research
@@ -250,6 +272,6 @@ exact volume, hidden competitor traffic, and proprietary difficulty metrics.
 |----------|--------|
 | Target URL unreachable | Report the error. Do not guess page content. Ask the user to verify the URL. |
 | No competitors found after filtering | Broaden the search to include partial-match competitors. Note the thin competitive landscape in the brief. |
-| Sitemap not found | Proceed without site structure context. Note that internal linking suggestions may be incomplete. |
-| Page type not specified | Auto-detect from the keyword intent and SERP format. State the detected type in the brief. |
-| Target word count not specified | Use competitor average as the baseline. Note this in the outline. |
+| Sitemap not found | Reuse permitted local inventory or known page context; state any inventory limitation. A sitemap is not required for Naver. |
+| Page type not specified | Infer from the reader task and available context; state the inference. |
+| Target length not specified | Use enough detail to answer the question and conditions; counts and competitor estimates are informational only. |
