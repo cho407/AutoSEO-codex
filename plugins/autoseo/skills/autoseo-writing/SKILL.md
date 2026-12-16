@@ -74,6 +74,12 @@ answer the core question early.
 
 Follow [references/editorial-evidence.md](references/editorial-evidence.md) for
 claim-source review and optional local `content_verify.py --evidence FILE`.
+Apply its [reader-value review](references/editorial-evidence.md#reader-value-review)
+to the brief and selected final text: title/answer agreement, article-type fit and
+specific original value. Adapt style to experience, comparison, conditions,
+calculation or hub articles; a presentation profile is not a fixed outline.
+Keyword, character, heading, image and hashtag counts are observations, never
+ranking formulas or quality pass criteria.
 Citation presence is heuristic, not direct support or factual verification.
 Insufficient inputs/evidence may be saved as an **unreviewed draft**, never called
 publication-ready. Review completion, publication readiness, and separate per-post
@@ -164,3 +170,10 @@ Return the finished local article or observed saved-draft status, body character
 count, included media, source links, and material unfinished items. Link artifacts
 instead of repeating the full draft in progress messages. Never claim an unavailable
 check, generated asset, upload, or saved identity succeeded.
+
+## Optional offline review
+
+For a requested review of supplied posts, use [blog_review.py](references/blog-review.md)
+for presentation, voice, term placement, repeated passages and links. For requested
+topic and intent triage before a brief, use [topic_queue.py](references/blog-review.md#topic-history).
+Both stop at observations or suggestions. Do not start drafting or editor access.

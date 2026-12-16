@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "autoseo-codex"
-version = "0.6.0rc1"
+version = "0.6.0rc2"
 description = "Free open-source search optimization, Korean writing, trend research, Naver, and Tistory workflows for Codex"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -32,6 +32,100 @@ topics and exclusions. One-off instructions are temporary, not a reason to save 
 activate an identity/profile. Keep personal identifiers, private topic defaults,
 and user-specific finance recommendations outside the distribution.
 
+## Reader-value review
+
+Apply these judgments to the existing compact brief and selected final text. This
+is semantic editorial review, not a new score, schema or mandatory helper run.
+`content_verify.py` evidence readiness covers declared claim review only; it does
+not certify intent satisfaction or originality.
+
+### Intent, title and added value
+
+- State the reader's task and confirm that the body delivers the title's promise,
+  including its limits. "Best", "latest", guaranteed results, amounts and claimed
+  first-hand tests need matching evidence. Narrow an unsupported title and answer
+  together; do not hide material conditions in a final disclaimer.
+- Identify the contribution beyond source summaries: a reproducible calculation,
+  a like-for-like comparison, an explained exception, an original observation or
+  a useful decision path. Show the inputs, criteria or evidence. Copying,
+  translation, synonym substitution, retitling and rearranging paragraphs alone
+  do not establish originality.
+- Separate sourced facts, supplied authentic experience and editorial inference.
+  Never invent a visit, purchase, test, quotation, expertise or outcome to imitate
+  a blogger. Without first-hand evidence, use a sourced explanation.
+
+### Match the article type
+
+Choose the dominant type and combine only where useful. These are choices, not a
+required number of sections, images, tables or links.
+
+| Type | Useful structure and review |
+|---|---|
+| Experience | Actual situation, observed process/result and limits; only supplied or verifiable first-hand material. Never adopt another author's experience as the writer's. |
+| Comparison | Reader decision, explicit criteria, comparable dates/periods/costs and trade-offs; explain who each option fits and where evidence is incomplete. |
+| Conditions/exceptions | Eligibility, exclusions, effective dates and actions for each reader; keep the decisive condition beside the benefit. |
+| Calculation | Inputs/assumptions, formula, units/period, reproducible result and rounding; explain what the result does and does not imply. |
+| Hub/overview | Scope, a useful map of distinct questions and real related resources; help navigation without cloning supporting articles. |
+
+Retain the author's register and adapt rhythm, tables and images to that job. Do
+not force every article into the same hook, checklist, FAQ, cover and conclusion
+sequence merely because a style profile supplies an example.
+
+### Sources, financial conditions and freshness
+
+Inspect the original primary source for material changing claims. Record its
+reference/effective date and the actual checked date; a snippet or nearby link is
+not direct support. Today's review date does not make old information new.
+Recheck a changed material source/condition before handoff.
+
+For financial comparisons/calculations, preserve principal vs interest, base vs
+maximum/promotional rate, qualifying conditions, eligibility/exclusions, caps,
+fees, monthly vs annual amounts, term/holding period, pre/post-tax treatment,
+percent vs percentage points, units/scales, rounding, and assumptions vs observed
+values. Compare equivalent bases or explain the mismatch. An advertised annual
+rate is not interest earned on every contribution for a full year; short-term and
+annual products need explicit period treatment, not a rate-only winner. Do not
+generalize a tax assumption or illustrative result to everyone.
+
+### Final judgment and publication hold
+
+Record a compact judgment with reasons and affected spans:
+
+- **Reviewed:** reader task/title promise, concrete added value and material claim
+  support reviewed on the selected text; no search guarantee or editor approval.
+- **Revise:** evidence exists, but the answer, title, comparison basis or
+  explanation needs a specific correction and renewed review.
+- **Hold publication:** a material fact, current source, condition, calculation,
+  claimed experience or essential title promise is unsupported, uncertain or
+  unreviewed. Name the missing evidence and next verification action. An explicitly
+  unreviewed draft may be saved, but a warning, citation count, style score or
+  attractive layout does not resolve the hold. Do not hand it off as ready to
+  publish. Publication authorization cannot substitute for fact review.
+
+After existing im-not-ai polish, review the **selected** text and renew stale
+draft/evidence bindings. Reuse the pinned integration and number, condition and
+uncertainty protection. Do not download another runtime or call another service
+for more aggressive rewriting. Cleaner wording creates neither original evidence
+nor release from a publication hold.
+
+### Official basis and observation limits
+
+Primary guidance checked 2026-10-23:
+[SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=ko),
+[people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=ko),
+and [generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content?hl=ko).
+These support useful original value, honest titles and accuracy review, without
+a keyword, word, heading or image count recipe. The judgments above are AutoSEO's
+editorial application, not Google's ranking weights. Recheck changing guidance
+when needed.
+
+Bounded blogger samples can inform topics, questions and functional presentation.
+Record scope, age and uncertainty; varied forms and observed hashtag counts do
+not prove causation or a universal quota. An unobserved tag field is unknown, not
+zero. Keep owner/account data out of distribution and do not copy prose or
+distinctive layouts. See [keyword-density.md](../../autoseo-content-brief/references/keyword-density.md)
+for separate Google meta-keyword and Naver hashtag surfaces.
+
 ## Local EVIDENCE packet (version 1)
 
 Use the existing helper; no dependency installation, network request or source

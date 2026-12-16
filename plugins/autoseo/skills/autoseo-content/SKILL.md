@@ -38,6 +38,12 @@ Without a packet, existing citation heuristics and CLI threshold are unchanged.
 An insufficiently reviewed article can be saved as an unreviewed draft, not called
 publication-ready. Evidence readiness never grants per-post editor approval.
 
+Apply the [reader-value review](../autoseo-writing/references/editorial-evidence.md#reader-value-review)
+before a final quality judgment: title/intent delivery, specific original value,
+article-type fit and current primary-source support. Hold publication when
+material facts or conditions remain unverified, even with strong style scores.
+Copying or synonym substitution alone is not original value.
+
 ## Ordinary brief and platform boundary
 
 Before drafting or revising, retain the mandatory compact brief: reader question,
@@ -267,3 +273,9 @@ scores are outside this plugin and must not be inferred.
 ## FLOW Framework Integration
 
 For prompt-guided content optimization, use `@autoseo flow optimize <url>` and `@autoseo flow win <url>`: FLOW's optimize and win prompts provide structured E-E-A-T improvement and BOFU conversion workflows.
+
+## Optional offline review
+
+For a requested blog presentation, voice, keyword, repetition or link review,
+use [blog_review.py](../autoseo-writing/references/blog-review.md) and omit scoring.
+For requested topic and intent triage, use [topic_queue.py](../autoseo-writing/references/blog-review.md#topic-history).

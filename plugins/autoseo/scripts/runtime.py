@@ -36,6 +36,7 @@ ALLOWED_CORE_SCRIPTS = frozenset(
     {
         "agent_ux_check.py", "analyze_visual.py", "backlink_history.py", "benchmark_evidence.py",
         "bing_webmaster.py", "blog_image.py", "capture_screenshot.py", "commoncrawl_graph.py",
+        "blog_review.py",
         "content_humanize.py", "content_quality.py", "content_verify.py",
         "crux_history.py", "domain_history.py", "drift_baseline.py",
         "drift_compare.py", "drift_history.py", "drift_report.py", "fetch_page.py",
@@ -47,7 +48,7 @@ ALLOWED_CORE_SCRIPTS = frozenset(
         "optimization_report.py", "parasite_risk.py", "parse_html.py", "preload_check.py", "privacy_mosaic.py", "render_page.py",
         "rdap_lookup.py", "schema_ecommerce_validate.py", "schema_generate.py",
         "autoseo_updates.py", "search_evidence.py",
-        "sitemap_discovery.py", "tistory_document.py", "tistory_editor.py", "trend_collect.py", "trend_evidence.py", "ucp_check.py", "unlighthouse_run.py",
+        "sitemap_discovery.py", "tistory_document.py", "tistory_editor.py", "topic_queue.py", "trend_collect.py", "trend_evidence.py", "ucp_check.py", "unlighthouse_run.py",
         "url_safety.py", "verify_backlinks.py",
         "blog_format.py", "blog_style.py", "workflow_catalog.py", "writing_identity.py", "youtube_search.py",
     }

@@ -1,6 +1,6 @@
 # Feature Coverage
 
-AutoSEO 0.6.0-rc.1 exposes 38 routable capability groups and 41 guided
+AutoSEO 0.6.0-rc.2 exposes 38 routable capability groups and 41 guided
 research-to-growth playbooks. Every shipped workflow has a no-subscription path.
 The inventory is enforced by `data/feature-parity.json`, the evidence-source policy
 in `data/free-sources.json`, and regression tests.

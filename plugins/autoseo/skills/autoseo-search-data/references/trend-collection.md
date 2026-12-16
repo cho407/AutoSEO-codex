@@ -76,6 +76,40 @@ the network call for reproducible/offline inspection and is labeled `supplied-rs
 `--as-of` is for explicit historical evaluation/testing, never a way to label old
 observations as live. No cookies, credentials, profile or article body is collected.
 
+## Optional offline editorial queue
+
+Run only on request with editor-supplied `queue.json` (UTF-8, up to 1 MiB,
+1,000 rows per list). Use only these fields, plain text up to 500 characters
+and unique local IDs (1–64 ASCII letters, digits, underscores or hyphens).
+
+```json
+{
+  "schema_version": 1,
+  "existing": [{"topic": "Rain garden", "intent": "Design"}],
+  "candidates": [{
+    "id": "a1", "topic": "Rain garden", "intent": "Planting",
+    "keyword": "rain garden plants", "question": "Which plants tolerate wet soil?",
+    "value_add": "Compare three planting depths", "in_scope": true,
+    "source_checked_on": "2026-09-15", "review_by": "2026-09-16"
+  }]
+}
+```
+
+```sh
+python3 plugins/autoseo/scripts/topic_queue.py queue.json --as-of 2026-09-16
+```
+
+Omit `--as-of` for the local date. JSON `items` retain input order, IDs, actions
+and reasons. Match editor-assigned topic and intent after NFKC, case folding and
+whitespace normalization. Off-scope items get `skip`, existing pairs get
+`review-existing`. Missing or blank keyword, question or value add, missing or
+null dates, future checks and past review deadlines require `research`.
+Repeated pairs `combine` with the first complete, current in-scope ID
+(`combine_with`). Without one, duplicates stay in `research`. A ready item starts
+a `new` topic or gets `follow-up` for another intent on an existing or newly
+queued topic (as for `a1`). Demand remains unknown. Decisions neither verify
+facts nor authorize writing or publication.
+
 ## Read the evidence correctly
 
 - `observed-surge-single-provider`: present in the supplied/current Google RSS

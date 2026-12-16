@@ -50,6 +50,12 @@ each section into a different template.
 
 ## Paragraph rhythm and structure
 
+Choose the article type with the [reader-value review](editorial-evidence.md#match-the-article-type):
+authentic observations for experience, criteria/trade-offs for comparison,
+eligibility/exceptions for conditions, reproducible inputs/results for calculation,
+and distinct questions/navigation for hubs. The preset sequence is adaptable; do
+not require image, heading, hashtag or section counts to make these look alike.
+
 - Break prose by meaning into short blocks, usually 1–3 sentences. On mobile,
   inspect density instead of enforcing a fixed character count per visual line.
   Do not insert line breaks inside names, numbers or URLs to fake mobile wrapping.

@@ -165,3 +165,9 @@ and which fields cannot be measured. Never convert missing data to zero.
 
 Return query and scope, capture time, sources, observations, proxy method and
 confidence, limitations, cited evidence, and next verification step.
+
+## Supplied data only
+
+On request, route topic and intent history to [topic_queue.py](../autoseo-writing/references/blog-review.md#topic-history)
+and term placement in existing posts to [blog_review.py](../autoseo-writing/references/blog-review.md).
+Skip live collection for these offline requests. Demand remains unknown.

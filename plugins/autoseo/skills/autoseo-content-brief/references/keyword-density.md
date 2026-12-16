@@ -48,6 +48,21 @@ FAQ or structured data and arbitrary link counts provide no exposure guarantee.
 
 ## Related Concepts, Not Term Counts
 
+Google's HTML `<meta name="keywords">` and **Naver hashtags** are different
+surfaces. Google does not use the keywords meta tag for search ranking. This does
+not establish that Naver hashtags are useless, mandatory or subject to that rule.
+In Naver writing mode, suggest relevant topic labels when useful or requested;
+respect actual platform limits without inventing a ranking-optimal count.
+Observed counts are descriptive; an unobserved tag field is unknown. Never put a
+meta-keyword list in the body or repeat hashtags to satisfy a quota.
+
+Owned-site technical mode may review actual title/description, crawlability,
+canonical and other controls the user can change. Native Naver writing mode
+reviews the reader answer and available editor fields, without requiring those
+site controls. Neither mode treats keyword, character, heading, image or hashtag
+counts as a ranking formula. See the dated official sources in
+[reader-value review](../../autoseo-writing/references/editorial-evidence.md#reader-value-review).
+
 Include secondary terms, synonyms and broader concepts only when they answer the
 question, explain a condition, distinguish alternatives or improve comprehension.
 There is no required list size or even distribution. A section brief should name

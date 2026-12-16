@@ -16,6 +16,11 @@ __pycache__/
 !.env.example
 *.pem
 *.key
+*.p8
+*.p12
+*.pfx
+.netrc
+secrets.json
 *credentials*.json
 *client_secret*.json
 *oauth-token*.json

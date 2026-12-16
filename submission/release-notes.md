@@ -1,3 +1,7 @@
+# AutoSEO 0.6.0-rc.2
+
+Strengthen the existing writing/content review with title-promise checks, concrete original value, article-type-specific structure and an explicit publication hold for material unverified facts. Distinguish Google meta keywords from Naver hashtags, keep count diagnostics out of ranking formulas, and reuse the pinned im-not-ai preservation gate. No new runtime dependencies or personal blog defaults are included.
+
 # AutoSEO 0.6.0-rc.1
 
 Free, local-first release candidate with independent SEO, AEO, GEO, LLMO, and

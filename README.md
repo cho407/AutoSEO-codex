@@ -8,7 +8,7 @@ privacy derivatives that mosaic detected bystanders while preserving a clear mai
 
 ## Status
 
-AutoSEO 0.6.0-rc.1 is a no-subscription release candidate and a **Skills-only**
+AutoSEO 0.6.0-rc.2 is a no-subscription release candidate and a **Skills-only**
 plugin. It maps 38 user-facing capability groups and the complete 41-playbook
 research-to-growth library. Every shipped workflow uses Codex-native research,
 public web data, local analysis, or optional no-cost data from a property the user

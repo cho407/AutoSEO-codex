@@ -19,6 +19,7 @@ SCRIPTS = ROOT / "plugins" / "autoseo" / "scripts"
 SKILLS = ROOT / "plugins" / "autoseo" / "skills"
 sys.path.insert(0, str(SCRIPTS))
 
+from content_quality import analyse  # noqa: E402
 from content_verify import evidence_input_sha256, extract_claims, verify  # noqa: E402
 
 AS_OF = date(2026, 10, 22)
@@ -629,3 +630,20 @@ def test_nonfinancial_quantities_and_explicitly_claim_free_editorial_are_support
     assert _verify(text, packet)["ready"] is True
     packet["review"]["material_claim_inventory_complete"] = False
     assert _verify(text, packet)["ready"] is False
+
+
+@pytest.mark.parametrize("tag_count", [0, 2, 16])
+def test_polished_layout_and_hashtag_counts_cannot_clear_unknown_evidence(tag_count: int) -> None:
+    # Synthetic review control, not a model assessment of actual blogger quality.
+    text = "# 합성 기능 안내\n\n" + PROSE + "\n\n## 확인할 내용\n원문과 적용 범위를 확인합니다.\n"
+    text += " ".join(f"#주제{index}" for index in range(tag_count))
+    packet = _packet(text, EXCERPT)
+    packet["evidence"]["claims"][0]["status"] = "unknown"
+    _attest_fixture(text, packet)
+    assert analyse(text)["overall_quality"] >= 60  # A good style diagnostic is possible.
+    result = _verify(text, packet)
+    assert result["review_complete"] is True
+    assert result["ready"] is False
+    assert "status unknown" in _errors(result)
+    assert result["editor_approval"] == "not_granted"
+    assert result["draft_saved_permitted"] is True
